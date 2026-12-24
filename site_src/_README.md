@@ -155,5 +155,3 @@ study and demonstration:
   registers and the AER does not endorse it.
 
 Company names are left out of everything published here, because the subject is the method.
-
-Built with Claude as pair programmer.
