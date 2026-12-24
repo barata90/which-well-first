@@ -28,6 +28,7 @@ h1, h2, .big { font-family: Stencil, Impact, 'Arial Narrow', sans-serif; font-we
 h1 { font-size: clamp(4.2rem, 9.2vw, 8.2rem); line-height: .92; }
 h2 { font-size: clamp(2.5rem, 5.4vw, 4.6rem); max-width: 17ch; }
 h3 { font-size: 1.4rem; line-height: 1.25; font-weight: 700; text-wrap: balance; }
+h2.plain { max-width: none; font: 700 1.4rem/1.25 Hyperlegible, 'Segoe UI', Arial, sans-serif; letter-spacing: 0; }
 p { max-width: 64ch; text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { text-decoration-thickness: 2px; }

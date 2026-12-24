@@ -63,7 +63,7 @@
 <section><div class="wrap">
   <h2>The same rule in three dialects</h2>
   <div class="gap-top">
-    <details open><summary>SQL Server: how much may each gap hold?</summary><div><pre><code>CREATE OR ALTER VIEW pub.v_annulus_limit AS
+    <details open><summary>SQL Server: how much may each gap hold?</summary><div><pre tabindex="0"><code>CREATE OR ALTER VIEW pub.v_annulus_limit AS
 WITH part AS (
     SELECT a.annulus_id, a.well_id, a.name, o.od_in AS outer_od_in, i.od_in AS inner_od_in, n.od_in AS next_od_in, n.string_id,
            CASE WHEN n.string_id IS NULL THEN 0.30 ELSE 0.50 END * o.burst_psi AS outer_part_psi,
@@ -85,7 +85,7 @@ SELECT p.annulus_id, p.well_id, w.well_ref, w.area, p.name, p.outer_od_in, p.inn
        p.problem
 FROM part p
 JOIN pub.well w ON w.well_id = p.well_id;</code></pre></div></details>
-    <details><summary>Access: the same question without LEAST()</summary><div><pre><code>SELECT p.annulus_id, p.well_ref, p.area, p.name,
+    <details><summary>Access: the same question without LEAST()</summary><div><pre tabindex="0"><code>SELECT p.annulus_id, p.well_ref, p.area, p.name,
        IIf(p.outer_part &lt;= p.next_part, IIf(p.outer_part &lt;= p.inner_part, p.outer_part, p.inner_part),
                                         IIf(p.next_part &lt;= p.inner_part, p.next_part, p.inner_part)) AS limit_psi
 FROM (
@@ -99,7 +99,7 @@ FROM (
           LEFT JOIN casing_string AS n ON a.next_string_id = n.string_id
     WHERE o.problem Is Null AND i.problem Is Null AND n.problem Is Null
 ) AS p;</code></pre></div></details>
-    <details><summary>SQL Server: changing the ranking needs a reason</summary><div><pre><code>CREATE OR ALTER PROCEDURE pub.usp_ChangePriorityPoints @Factor VARCHAR(10), @Label VARCHAR(30), @Points FLOAT, @Reason NVARCHAR(400) AS
+    <details><summary>SQL Server: changing the ranking needs a reason</summary><div><pre tabindex="0"><code>CREATE OR ALTER PROCEDURE pub.usp_ChangePriorityPoints @Factor VARCHAR(10), @Label VARCHAR(30), @Points FLOAT, @Reason NVARCHAR(400) AS
 BEGIN
     SET NOCOUNT ON; SET XACT_ABORT ON;
     IF LEN(TRIM(COALESCE(@Reason, &#x27;&#x27;))) &lt; 10 THROW 50002, &#x27;Write down why the points change (at least 10 characters).&#x27;, 1;
@@ -110,7 +110,7 @@ BEGIN
     IF @@ROWCOUNT = 0 THROW 50003, &#x27;There is no such rule.&#x27;, 1;
     COMMIT;
 END;</code></pre></div></details>
-    <details><summary>SQL Server: a table that protects itself</summary><div><pre><code>CREATE TABLE pub.annulus (
+    <details><summary>SQL Server: a table that protects itself</summary><div><pre tabindex="0"><code>CREATE TABLE pub.annulus (
     annulus_id      INT          NOT NULL CONSTRAINT pk_annulus PRIMARY KEY,
     well_id         INT          NOT NULL CONSTRAINT fk_annulus_well REFERENCES pub.well(well_id),
     name            CHAR(1)      NOT NULL CONSTRAINT ck_annulus_name CHECK (name IN (&#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;, &#x27;F&#x27;, &#x27;G&#x27;)),

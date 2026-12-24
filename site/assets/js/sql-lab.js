@@ -73,7 +73,7 @@ export function mountSql(host) {
   let current = 0;
   const area = el('textarea', { id: 'query', spellcheck: 'false', 'aria-label': 'SQL' }), status = el('p', { class: 'caption', role: 'status' }), out = el('div', { class: 'scroll' });
   const asks = el('ul', { class: 'asks' }, ...QUESTIONS.map(([q], i) => el('li', {}, el('button', { type: 'button', 'aria-pressed': String(i === 0), onclick: () => { current = i; choose(); run(); } }, q))));
-  host.replaceChildren(el('div', { class: 'sql' }, el('div', { class: 'stack' }, el('h3', { text: 'Ask one of these' }), asks), el('div', { class: 'stack' }, el('label', { for: 'query', text: 'Or write your own' }), area, el('div', { class: 'buttons' }, el('button', { type: 'button', class: 'button solid', onclick: run }, 'Run')), status, out)));
+  host.replaceChildren(el('div', { class: 'sql' }, el('div', { class: 'stack' }, el('h2', { class: 'plain', text: 'Ask one of these' }), asks), el('div', { class: 'stack' }, el('label', { for: 'query', text: 'Or write your own' }), area, el('div', { class: 'buttons' }, el('button', { type: 'button', class: 'button solid', onclick: run }, 'Run')), status, out)));
   area.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run(); });
   function choose() { area.value = QUESTIONS[current][1]; [...asks.children].forEach((li, i) => li.firstChild.setAttribute('aria-pressed', String(i === current))); }
   async function run() {

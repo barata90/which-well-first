@@ -25,7 +25,10 @@ NAV = {
     "proof.html": "Proof",
     "first-90-days.html": "First 90 days",
 }
-BACK = '<p class="back"><a href="../proof.html#simulator">Which well first?</a> This is the simulated field, where every answer is known.</p>'
+BACK = (
+    '<nav class="back" aria-label="Site"><a href="../proof.html#simulator">Which well first?</a> '
+    "This is the simulated field, where every answer is known.</nav>"
+)
 
 
 def day(iso: str) -> str:
@@ -73,7 +76,7 @@ def excerpt(text: str) -> str:
         lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
         a = next(i for i, x in enumerate(lines) if x.startswith(first))
         b = next((i for i, x in enumerate(lines) if i > a and x.startswith(stop)), len(lines))
-        return "<pre><code>" + html.escape("\n".join(lines[a:b]).rstrip()) + "</code></pre>"
+        return '<pre tabindex="0"><code>' + html.escape("\n".join(lines[a:b]).rstrip()) + "</code></pre>"
 
     return re.sub(r"\[\[code\|([^\]]+)\]\]", one, text)
 
@@ -156,6 +159,7 @@ def build_simulator() -> None:
     page = page.replace('<html lang="en">', '<html lang="en" data-theme="light">', 1)
     page = page.replace("</head>\n", (SRC / "_simulator_head.html").read_text(encoding="utf-8"), 1)
     page = re.sub(r"(<body[^>]*>)", rf"\1{BACK}", page, count=1)
+    page = page.replace('class="tablewrap"', 'class="tablewrap" tabindex="0"')  # scroll by keyboard
     (OUT / "simulator").mkdir(exist_ok=True)
     (OUT / "simulator" / "index.html").write_text(page, encoding="utf-8")
 
