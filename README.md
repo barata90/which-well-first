@@ -100,6 +100,10 @@ python scripts/build_site.py       # pages and this README
 node --test "tests/js/*.test.mjs"  # Node 24
 ```
 
+The registers grow every week. The workflow [Refresh the real records](.github/workflows/refresh.yml) downloads all four files
+again, rebuilds everything and tests every finding. Its result is attached to the run, so a person reads it before it is
+published.
+
 With SQL Server 2022 and a JDK at hand, `python -m wims real --engines` also loads SQL Server, writes the Access file and
 compares both. The password is read from `WIMS_MSSQL_PASSWORD`.
 

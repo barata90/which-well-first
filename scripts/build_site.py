@@ -153,6 +153,7 @@ def build_page(src: Path, layout: str, values: dict) -> str:
 def build_simulator() -> None:
     """The dashboard of the simulated field, with the fonts of the site and a way back."""
     page = (ROOT / "docs" / "dashboard" / "index.html").read_text(encoding="utf-8")
+    page = page.replace('<html lang="en">', '<html lang="en" data-theme="light">', 1)
     page = page.replace("</head>\n", (SRC / "_simulator_head.html").read_text(encoding="utf-8"), 1)
     page = re.sub(r"(<body[^>]*>)", rf"\1{BACK}", page, count=1)
     (OUT / "simulator").mkdir(exist_ok=True)
