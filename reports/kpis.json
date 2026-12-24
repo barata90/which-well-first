@@ -1,0 +1,52 @@
+{
+  "as_of": "2025-12-31",
+  "fields": 3,
+  "wells": 160,
+  "offshore_wells": 100,
+  "onshore_wells": 60,
+  "annuli": 420,
+  "barrier_elements_in_service": 1019,
+  "category_counts": {
+    "GREEN": 88,
+    "YELLOW": 47,
+    "ORANGE": 24,
+    "RED": 1
+  },
+  "pct_green": 55.0,
+  "pressure_readings": 226048,
+  "valid_readings_used": 224798,
+  "diagnostic_tests": 112,
+  "diagnostic_results": {
+    "THERMAL": 56,
+    "SCP": 32,
+    "INCONCLUSIVE": 24
+  },
+  "annuli_scp_confirmed_open": 21,
+  "annuli_trend_flag_not_diagnosed": 3,
+  "tests_on_time_pct": 85.6,
+  "elements_overdue_now": 43,
+  "open_anomalies": {
+    "BARRIER_ELEMENT_FAILURE/HIGH": 2,
+    "BARRIER_ELEMENT_FAILURE/MEDIUM": 3,
+    "LEAK_RATE_TREND/LOW": 21,
+    "SUSTAINED_CASING_PRESSURE/HIGH": 14,
+    "SUSTAINED_CASING_PRESSURE/MEDIUM": 7
+  },
+  "dq_rules": 17,
+  "dq_records_flagged": 1285,
+  "dq_overall_pass_pct": 99.92,
+  "migration": {
+    "rows_received": 5892,
+    "rows_loaded": 5854,
+    "rows_rejected": 38,
+    "reject_reasons": {
+      "non-numeric pressure": 38
+    },
+    "wells_in_file": 60,
+    "all_wells_balanced": true
+  },
+  "wells_very_high_or_high_priority": 16,
+  "failures_detected_in_window": 113,
+  "open_work_orders": 29,
+  "completed_cost_musd": 38.1
+}

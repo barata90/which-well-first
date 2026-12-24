@@ -1,0 +1,23 @@
+# generated data (rebuild with: python -m wims real, python -m wims all)
+/data/
+/reports/notebook_outputs/
+/reports/notebook_outputs.zip
+
+# Java libraries, fetched and checked by src/wims/real/access.py
+/tools/access/lib/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# vercel, os, editors
+.vercel/
+.DS_Store
+.vscode/
+.idea/

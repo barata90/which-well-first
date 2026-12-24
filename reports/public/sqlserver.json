@@ -1,0 +1,79 @@
+{
+ "server": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64)",
+ "rows_loaded": 184338,
+ "tables": {
+  "report_param": 1,
+  "source_file": 4,
+  "well": 50378,
+  "steel": 49,
+  "steel_alias": 977,
+  "casing_section": 34465,
+  "casing_string": 10260,
+  "annulus": 6887,
+  "daily_reading": 7873,
+  "shut_in_test": 71,
+  "resolution": 22,
+  "integrity_case": 54288,
+  "priority_rule": 13,
+  "dq_rule": 12,
+  "dq_finding": 19038
+ },
+ "limits": {
+  "compared": 6887,
+  "with_limit": 6740,
+  "different": 0
+ },
+ "priority": {
+  "compared": 775,
+  "different": 0
+ },
+ "data_quality": {
+  "rules": {
+   "P03": {
+    "sqlite": 4868,
+    "sqlserver": 4868
+   },
+   "P04": {
+    "sqlite": 1951,
+    "sqlserver": 1951
+   },
+   "P05": {
+    "sqlite": 1655,
+    "sqlserver": 1655
+   },
+   "P07": {
+    "sqlite": 182,
+    "sqlserver": 182
+   },
+   "P08": {
+    "sqlite": 200,
+    "sqlserver": 200
+   },
+   "P09": {
+    "sqlite": 193,
+    "sqlserver": 193
+   },
+   "P10": {
+    "sqlite": 274,
+    "sqlserver": 274
+   },
+   "P12": {
+    "sqlite": 4861,
+    "sqlserver": 4861
+   }
+  },
+  "different": 0
+ },
+ "change_without_reason_refused": true,
+ "changes_logged": 2,
+ "orphan_case_refused": true,
+ "faults_by_owner": {
+  "compared": 12,
+  "different": 0
+ },
+ "rock_or_pipe": {
+  "compared": 5768,
+  "different": 0
+ },
+ "well_file_result_sets": 5
+}

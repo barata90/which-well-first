@@ -1,0 +1,10 @@
+{
+  "rows_received": 5892,
+  "rows_loaded": 5854,
+  "rows_rejected": 38,
+  "reject_reasons": {
+    "non-numeric pressure": 38
+  },
+  "wells_in_file": 60,
+  "all_wells_balanced": true
+}

@@ -1,0 +1,54 @@
+<!-- title: Proof: how I know it is right -->
+<!-- description: Every check behind the numbers on this site, the {{data_quality.questions|word}} questions asked of the data, the sources and the limits of the work. -->
+<div class="page wrap">
+  <h1>How I know it is right</h1>
+  <p class="lead">Each result was checked against something independent of it. This page lists the checks, the faults found in the data and what the work cannot tell you.</p>
+</div>
+<section><div class="wrap stack">
+  <h2>The checks</h2>
+  <div class="scroll gap-top"><table>
+    <thead><tr><th>What</th><th>Checked against</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Burst and collapse of a pipe</td><td>Published ratings of 26 common API pipes, from two manufacturers’ tables</td><td>Within 10 psi on all of them</td></tr>
+      <tr><td>The limit rule</td><td>The regulator’s own notice, NTL 2009-G01</td><td>Same percentages, same order</td></tr>
+      <tr><td>{{limits.annuli_with_limit|int}} limits</td><td>Python, SQL Server, Access and the browser</td><td>No difference in any row</td></tr>
+      <tr><td>Heat or leak</td><td>Nine simulated fields with known answers</td><td>{{x.sim.total.leaking_flagged}} of {{x.sim.total.leaking}} leaking gaps found, {{x.sim.total.healthy_cleared}} of {{x.sim.total.healthy}} healthy ones cleared</td></tr>
+      <tr><td>Points of {{register.open_serious|int}} cases</td><td>Python, SQL Server and the browser</td><td>No difference in any row</td></tr>
+      <tr><td>Rock or pipe</td><td>A second register, casing failures in the same well within two years</td><td>{{register.rock_or_pipe.above_rock.other_register|pct}} above the line, {{register.rock_or_pipe.below_water.other_register|pct}} below it</td></tr>
+      <tr><td>Sentences that state a finding</td><td>The database, on every run</td><td>A test fails when the data stop supporting one</td></tr>
+      <tr><td>Rows from four files</td><td>The files themselves</td><td>{{rows_received|int}} read, every one loaded, repeated or left out with a reason</td></tr>
+      <tr><td>Numbers on these pages</td><td>The pipeline that produced them</td><td>Filled in by the build; a page with an unknown number is not built</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+<section id="quality" class="band"><div class="wrap stack">
+  <h2>{{data_quality.questions|Word}} questions for the data</h2>
+  <p class="lead">They run on every load. Each has an owner, because a fault without an owner stays.</p>
+  <div class="scroll gap-top"><table>
+    <thead><tr><th>Question</th><th class="right">Found</th><th>What happens then</th><th>Who fixes it</th></tr></thead>
+    <tbody>{{x.dq_rows}}</tbody>
+  </table></div>
+</div></section>
+<section class="after-band"><div class="wrap two">
+  <div class="stack" id="simulator">
+    <h2>A field with an answer sheet</h2>
+    <p class="lead">I found no operator that publishes its valve tests, barriers and work orders. So I built a simulated field of 160 wells that has all of them, and where the truth is known.</p>
+    <p>The rule on heat and leaks was graded there. It also shows a complete well integrity system at work: {{x.sim_tables|int}} tables, 17 data checks, traffic-light status, valve tests, reliability and risk. Its status rules gave the same answer in Python and SQL Server for every well in every month.</p>
+    <p><a class="button" href="simulator/">Open the simulated field</a></p>
+  </div>
+  <div class="stack">
+    <h2>What this cannot tell you</h2>
+    <p>Whether a given well is safe. The limits come from pipe records without wear or corrosion, and an engineer approves them.</p>
+    <p>Whether a late case broke a rule. The public register does not show permitted delays, and a repair may be missing from the file.</p>
+    <p>How the rule on heat behaves on leaking wells in real life. The North Sea wells in the open data turned out to be tight, so leaks were tested on simulated fields only.</p>
+    <p>Why one repair outlasts another. The register shows what happened next, and the wells behind each repair differ.</p>
+  </div>
+</div></section>
+<section><div class="wrap stack">
+  <h2>Where the records come from</h2>
+  <div class="scroll gap-top"><table>
+    <thead><tr><th>File</th><th>Publisher</th><th>Read on</th><th>Terms</th></tr></thead>
+    <tbody>{{x.source_rows}}</tbody>
+  </table></div>
+  <p class="caption">Contact names and phone numbers in the US file are never read. Company names in the Alberta files are left out of everything published here, because the subject is the method.</p>
+</div></section>

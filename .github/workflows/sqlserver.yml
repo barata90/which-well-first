@@ -1,0 +1,58 @@
+name: SQL Server and Access
+
+# Loads both databases into SQL Server 2022 (official container) and compares every answer with Python:
+# the real records (limits, points, rock or pipe, data questions) and the simulated field (limits, status of every well
+# and month, data-quality rules). Then writes the Access file and asks it the same questions.
+on:
+  push:
+    branches: [main]
+    paths: ["sql/**", "src/**", "config/**", "tools/**", "scripts/sqlserver_integration.py", ".github/workflows/sqlserver.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sqlserver:
+    name: SQL Server 2022
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[sqlserver]"
+      - name: Start SQL Server 2022
+        run: |
+          PW="Wims$(openssl rand -hex 8)Aa!9"
+          echo "::add-mask::$PW"
+          echo "WIMS_MSSQL_PASSWORD=$PW" >> "$GITHUB_ENV"
+          docker run -d --name mssql -e ACCEPT_EULA=Y -e "MSSQL_SA_PASSWORD=$PW" \
+            -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+      - name: Real records
+        run: python -m wims.real.sqlserver
+      - name: Simulated field
+        run: |
+          python -m wims generate
+          python -m wims build
+          python scripts/sqlserver_integration.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: sqlserver
+          path: |
+            reports/public/sqlserver.json
+            reports/sqlserver_parity.*
+
+  access:
+    name: Access file
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e .
+      - run: python -m wims.real.access

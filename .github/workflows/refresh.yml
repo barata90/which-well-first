@@ -1,0 +1,44 @@
+name: Refresh the real records
+
+# Started by hand. Downloads the public files again, rebuilds everything on all engines and tests every finding.
+# The result is attached to the run and not published: a person reads it first.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: pip install -e ".[dev,sqlserver]"
+      - name: Start SQL Server 2022
+        run: |
+          PW="Wims$(openssl rand -hex 8)Aa!9"
+          echo "::add-mask::$PW"
+          echo "WIMS_MSSQL_PASSWORD=$PW" >> "$GITHUB_ENV"
+          docker run -d --name mssql -e ACCEPT_EULA=Y -e "MSSQL_SA_PASSWORD=$PW" \
+            -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+      - run: python -m wims real --refresh --engines
+      - run: python scripts/build_site.py
+      - name: Do the findings still hold?
+        run: |
+          pytest tests/test_claims.py tests/test_public_records.py
+          node --test "tests/js/*.test.mjs"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: refreshed
+          path: |
+            reports/public/
+            site/
+            README.md

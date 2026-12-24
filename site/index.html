@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which well first? Well integrity on real records</title>
+<meta name="description" content="Which well needs the crew first, and why. A working well integrity system by Barata Amrin, built on public records of 50,378 real wells.">
+<meta name="author" content="Barata Amrin">
+<meta name="theme-color" content="#0d3b56">
+<link rel="canonical" href="https://which-well-first.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Which well first? Well integrity on real records">
+<meta property="og:description" content="Which well needs the crew first, and why. A working well integrity system by Barata Amrin, built on public records of 50,378 real wells.">
+<meta property="og:url" content="https://which-well-first.vercel.app/">
+<meta property="og:image" content="https://which-well-first.vercel.app/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="wrap bar">
+  <a class="name" href="./">Which well first?</a>
+  <nav aria-label="Pages"><ul><li><a href="limits.html">Limits</a></li><li><a href="pressure.html">Pressure</a></li><li><a href="cases.html">Cases</a></li><li><a href="database.html">Database</a></li><li><a href="proof.html">Proof</a></li><li><a href="first-90-days.html">First 90 days</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <div class="stack">
+      <h1>Which well first?</h1>
+      <p class="lead">An oil well is pipe inside pipe. When pressure turns up in a gap between two pipes, somebody has to decide which well gets the crew first. This is a working answer, built on public records of 50,378 real wells.</p>
+      <p class="small soft">I am Barata Amrin, a statistician at Statistics Indonesia. This is my work sample for a petroleum data analyst role in well integrity.</p>
+      <div class="buttons"><a class="button solid" href="#limit">See the three answers</a><a class="button" href="limits.html#calculator">Try your own pipe</a></div>
+    </div>
+    <div id="bore"></div>
+  </div>
+</div>
+
+<section id="time" class="after-band">
+  <div class="wrap">
+    <h2>How long do you have?</h2>
+    <div class="facts gap-top paths">
+      <div class="stack"><span class="big">30 seconds</span>
+        <ol class="three">
+          <li>A single alarm at 1,000 psi rings too late in <b>449 of 3,215</b> offshore wells.</li>
+          <li><b>67 of 71</b> North Sea shut-ins showed heat and no leak. No crew was needed.</li>
+          <li><b>738</b> serious cases in Alberta have no fix on file after 90 days. The list says who goes first, and which number to ask for.</li>
+        </ol></div>
+      <div class="stack"><span class="big">3 minutes</span>
+        <p>Move the three controls on this page: the pressure between the pipes, the alarm, and the points of the list. Each one changes the answer in front of you.</p>
+        <p><a href="#limit">Start with the alarm</a></p></div>
+      <div class="stack"><span class="big">30 minutes</span>
+        <p>Ask the <a href="database.html">database</a> your own question, load a <a href="pressure.html#try">file of yours</a>, read <a href="proof.html">how each result was checked</a> and open the <a href="https://github.com/barata90/which-well-first">code</a>.</p>
+        <p>Hiring for this kind of role? <a href="first-90-days.html#role">See it line by line</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="limit">
+  <div class="wrap">
+    <div class="step"><span class="big">1</span><div>
+      <h2>How much can each gap hold?</h2>
+      <p class="lead answer">Every gap has its own limit, set by the pipes around it. I worked out 6,740 of them, in 3,264 offshore wells, from the pipe records alone.</p>
+    </div></div>
+    <div class="gap-top stack">
+      <h3>One alarm for every well does not work. Drag it and see.</h3>
+      <div id="alarm"></div>
+      <p class="caption">Limits of the innermost casing gap in 3,215 shallow-water wells, US Gulf. Rule: US notice NTL 2009-G01, taken from API RP 90.</p>
+    </div>
+    <div class="two gap-top">
+      <div class="stack"><h3>The weak spot is usually the pipe behind</h3><p>In 56% of these gaps the limit comes from the next casing out, the one nobody is looking at. Old records of the outer pipe matter as much as the gauge.</p></div>
+      <div class="stack"><h3>What I would do with it</h3><p>Load the limit of every gap before the first gauge is connected. 97% of the wells can be done from records. The other 93 go on a call list, each with the one item that is missing.</p><p><a href="limits.html">Look up a real well</a></p></div>
+    </div>
+    <div class="gap-top stack">
+      <h3>One steel, 182 spellings</h3>
+      <p>A limit needs the steel of every pipe, and people type it by hand. These are all the ways that one steel, Q-125, is written in the US offshore reports. The program reads 977 spellings as 49 steels and leaves 292 records to a person.</p>
+      <div id="spellings"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pressure" class="band">
+  <div class="wrap">
+    <div class="step"><span class="big">2</span><div>
+      <h2>Is it heat or a leak?</h2>
+      <p class="lead answer">A warm well raises the pressure in its own gaps, and that is harmless. A leak raises it too. The usual way to tell them apart is a 24-hour test with a crew on site.</p>
+      <p class="answer">There is a free one. Every time a well is switched off, it cools. If the pressure leaves with the heat, it was heat. If it stays, something is feeding it. I looked for these moments in eight years of North Sea production data and found 71.</p>
+    </div></div>
+    <div class="gap-top" id="shutins"></div>
+    <div class="two gap-top">
+      <div class="stack"><h3>67 say heat, 3 are not clear, 1 needs a phone call</h3><p>No crew was sent for any of them. In 36 shut-ins the pressure in the tubing rose by 300 psi or more and the gap never followed, so the tubing was tight as well.</p></div>
+      <div class="stack"><h3>What I would do with it</h3><p>Run it every night on data the field already records. Crews then test only the gaps that keep their pressure when the well is cold.</p><p>On nine simulated fields with known answers the rule found 138 of 142 leaking gaps and cleared 288 of 290 healthy ones.</p><p><a href="pressure.html#try">Try it on your own file</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cases" class="after-band">
+  <div class="wrap">
+    <div class="step"><span class="big">3</span><div>
+      <h2>Who is still waiting?</h2>
+      <p class="lead answer">Alberta’s regulator publishes its well integrity register. On 23 December 2026 it held 775 serious leaks around casing with no fix on file. The rule is 90 days. 738 are past it, and half have waited longer than 7.8 years.</p>
+    </div></div>
+    <div class="gap-top stack">
+      <div id="queue"></div>
+      <p class="caption">One dot is one open serious case. Darker dots carry more points in the list below. “No fix on file” can also mean that nobody typed it in, or that the regulator agreed to wait.</p>
+    </div>
+    <div class="gap-top stack">
+      <h3>The list, with its reasons</h3>
+      <p>Points are added up in the open. Move them and the list follows.</p>
+      <div id="list"></div>
+      <p><a href="cases.html">See all 775</a></p>
+    </div>
+    <div class="two wide-right gap-top" id="rock-or-pipe">
+      <div class="stack"><h3>Rock or pipe? The pressure gives it away</h3>
+        <p>Rock can hold back about as much pressure as it weighs, 22.6 kPa for every metre of depth. A vent that shows more can hardly be fed by the rock at its source, so look at the pipe first.</p>
+        <p>The closed cases agree. Above that line, <b>65%</b> turned out to be a hole in the casing or a leaking wellhead seal. Where a column of water could hold the pressure, it was <b>6%</b>.</p>
+        <p>So the source depth says which crew to send, for cement or for the wellhead. 750 of the 775 open cases have none on file. That is the number to ask for first.</p></div>
+      <div><p><b>Leaks that sat in the pipe, by pressure per metre of depth (kPa)</b></p><div id="rock" class="more"></div>
+        <p class="caption">5,708 closed vent flows with a pressure and a source depth. The thin lines show the 95% range. The depth is often written down after the visit, so this is a hint for the next one.</p></div>
+    </div>
+    <div class="two gap-top">
+      <div class="stack"><h3>One casing failure in five sits in the top 10 metres</h3><p>2,267 of 11,764 failures with a depth on file. Depth is counted from the rig floor, so these holes sit at or just under ground level, the cheapest place to look. Their share went from 7% of failures found in 1996 to 2005 to 30% since 2021.</p><div id="depth"></div></div>
+      <div class="stack"><h3>A steel patch fails again more often than cement</h3><p>Share of repaired wells with another casing failure within five years. Between 10 and 300 metres deep it is 11% after a patch and 3% after cement. In the top 10 metres there is no gap. The wells behind each repair differ, so take it as a question for the engineer.</p><div id="repairs"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="two">
+      <div class="stack">
+        <h2>One database holds all of it</h2>
+        <p class="lead">15 tables. Every row keeps the line number of the file it came from.</p>
+        <p>It runs in SQL Server, opens in Microsoft Access, and answers questions right here in the browser. A limit is computed each time it is asked for, so it cannot go stale. The points of the ranking can be changed, and the system asks for a reason and keeps the old value.</p>
+        <div class="buttons"><a class="button solid" href="database.html">Ask the database</a><a class="button" href="files/well-records-access.zip" download>Get the Access file</a></div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>File</th><th class="right">Rows read</th><th class="right">Repeats</th><th class="right">Left out</th><th class="right">Loaded</th></tr></thead>
+          <tbody>
+            <tr><td>US offshore pipe reports</td><td class="right">403,454</td><td class="right">368,989</td><td class="right">0</td><td class="right">34,465</td></tr>
+            <tr><td>North Sea daily readings</td><td class="right">15,634</td><td class="right">0</td><td class="right">7,761</td><td class="right">7,873</td></tr>
+            <tr><td>Alberta vent flows</td><td class="right">41,122</td><td class="right">0</td><td class="right">4</td><td class="right">41,118</td></tr>
+            <tr><td>Alberta casing failures</td><td class="right">13,177</td><td class="right">0</td><td class="right">7</td><td class="right">13,170</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">Each line adds up, and the database refuses to load a file that does not.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="after-band">
+  <div class="wrap">
+    <h2>What the data tried to tell me</h2>
+    <div class="facts gap-top">
+      <div><span class="big">769</span><p>casing failures were “fixed” on 30 November 2002. That was a system load, so they are left out of every repair time.</p></div>
+      <div><span class="big">4,868</span><p>cases were closed before they were reported or found. The report date is the day somebody typed it in.</p></div>
+      <div><span class="big">58%</span><p>of the serious cases reported from 2000 to 2002 were closed on the same day. People typed them in when the work was done, so repair times on this site start in 2003.</p></div>
+      <div><span class="big">785</span><p>producing days in a row with a pressure of exactly zero on well F-14. Zero is what a gauge says when it is not connected.</p></div>
+    </div>
+    <p class="more">Twelve questions like these run on every load and found 19,038 answers. Each has a treatment and an owner. <a href="proof.html#quality">See all twelve</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="stack">
+      <h2>If I started on Sunday</h2>
+      <p class="lead">A well integrity system fails quietly when nobody owns the data in it. The first 90 days are about that.</p>
+      <p><a class="button" href="first-90-days.html">Read the plan</a></p>
+    </div>
+    <ol class="plan">
+      <li><span>By day 30</span><p>Every gap has a limit, or a name on the call list.</p></li>
+      <li><span>By day 60</span><p>The old records are in, and every row is accounted for.</p></li>
+      <li><span>By day 90</span><p>One list every Sunday morning: which well first, and why.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap two">
+    <div>
+      <p><b>Barata Amrin</b>, statistician at Statistics Indonesia. <a href="https://www.linkedin.com/in/barata-a-81b051b6/">LinkedIn</a>, <a href="https://github.com/barata90/which-well-first">code on GitHub</a>.</p>
+      <p class="soft">Built with Claude as pair programmer. The rules, the checks and the limits of each result are written down on the <a href="proof.html">proof page</a>.</p>
+    </div>
+    <div class="soft">
+      <p>Records: BSEE (United States), Equinor and the former Volve licence partners (Norway), Alberta Energy Regulator (Canada), read on 24 December 2026. This is not an official version of any register and none of these organisations endorses it. Company names are left out on purpose.</p>
+      <p>A portfolio project. Rules follow public guidance in simplified form; an engineer approves the limits of a real well.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/js/pages/index.js"></script>
+</body>
+</html>

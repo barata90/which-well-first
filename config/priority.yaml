@@ -1,0 +1,20 @@
+# Points for an open serious case. Every number can be changed here or with the sliders on the site.
+deadline_days: 90            # AER ID 2003-01 and Directive 087: serious vent flows are due for repair within 90 days
+age:                         # days past the deadline
+  max_points: 30
+  full_after_years: 10
+pressure:                    # stabilised shut-in pressure, kPa
+  max_points: 25
+  steps: [[3000, 1.0], [1000, 0.6], [300, 0.3], [1, 0.1]]
+flow:                        # m3/day; 300 is the regulator's own line for "serious"
+  max_points: 20
+  steps: [[300, 1.0], [30, 0.5], [1, 0.2]]
+fluid:                       # what comes out
+  max_points: 10
+  liquids: 1.0               # crude oil, condensate, hydrocarbon liquid
+  water: 0.6                 # saline or other water
+  gas: 0.0
+history:                     # same well, casing failure register
+  max_points: 15
+  open_failure: 1.0
+  past_failure: 0.6

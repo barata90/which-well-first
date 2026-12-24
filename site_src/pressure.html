@@ -1,0 +1,47 @@
+<!-- title: Pressure: is it heat or a leak? -->
+<!-- description: {{shutin.tests|int}} shut-ins of real North Sea wells, each read as a free leak test, and a page to run the same test on your own daily readings. -->
+<div class="page wrap">
+  <h1>Is it heat or a leak?</h1>
+  <p class="lead">Every shut-in is a test that nobody had to order. Here are all {{shutin.tests|int}}, and a place to run your own.</p>
+</div>
+<section><div class="wrap stack"><h2>Pick a shut-in</h2><p>Choose a dot at the bottom. The curves show the days around it.</p><div id="shutins" class="gap-top"></div></div></section>
+<section class="band"><div class="wrap stack"><h2>Eight years in one line</h2><p class="lead">The whole record of a gap, with its shut-ins marked. Well F-14 shows why a zero needs a second look.</p><div id="history" class="gap-top stack"></div></div></section>
+<section id="try" class="after-band"><div class="wrap stack"><h2>Run it on your own wells</h2><p class="lead">The file stays on your computer. The page reads it in the browser and sends nothing.</p><div id="own" class="gap-top"></div></div></section>
+<section class="band"><div class="wrap">
+  <h2>How it decides</h2>
+  <div class="two gap-top">
+    <div class="stack">
+      <h3>The rule in five lines</h3>
+      <ol class="plan">
+        <li><span>Before</span><p>The normal pressure is the median of the producing days in the ten days before the shut-in.</p></li>
+        <li><span>Fit for use</span><p>At least 50 psi in the gap, and the well cools by 15 °C or more.</p></li>
+        <li><span>Heat</span><p>The gap loses half of its pressure or more, and stays down.</p></li>
+        <li><span>Test it</span><p>The gap loses less than a quarter, or the pressure climbs back while the well is cold.</p></li>
+        <li><span>Topped up</span><p>Most of a rise comes in one day. That is people adding pressure, so it does not count against the well.</p></li>
+      </ol>
+    </div>
+    <div class="stack">
+      <h3>Graded where the answer is known</h3>
+      <p>Real wells do not come with an answer sheet, so the same rule was run on nine simulated fields that do. Its thresholds come from engineering judgement and were not fitted to these fields.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Nine simulated fields</th><th class="right">Gaps</th><th class="right">Right</th></tr></thead>
+        <tbody>
+          <tr><td>Leaking, sent for a test</td><td class="right">{{x.sim.total.leaking}}</td><td class="right">{{x.sim.total.leaking_flagged}} ({{x.sim.leaks_found|pct}})</td></tr>
+          <tr><td>Healthy, left alone</td><td class="right">{{x.sim.total.healthy}}</td><td class="right">{{x.sim.total.healthy_cleared}} ({{x.sim.healthy_cleared|pct}})</td></tr>
+        </tbody>
+      </table></div>
+      <h3 style="margin-top:36px">What it cannot do</h3>
+      <p>It works on daily averages, so a leak that builds up over months needs a longer look. It says nothing about a gap below 50 psi. It picks the gaps worth a bleed-down test and does not replace that test.</p>
+    </div>
+  </div>
+</div></section>
+<script type="module">
+import { mountHistory } from './assets/js/history.js';
+import { load } from './assets/js/lib.js';
+import { mountShutIns, toTest } from './assets/js/shutins.js';
+import { mountTry } from './assets/js/try.js';
+mountTry(document.getElementById('own'));
+const d = await load('data/home.json'), host = document.getElementById('shutins');
+const view = mountShutIns(host, d.tests, { first: ['15/9-F-15 D', '2016-01-05'] });
+mountHistory(document.getElementById('history'), d.tests.map(toTest), (t) => { view.choose(t.well, t.start); host.scrollIntoView({ block: 'start' }); });
+</script>

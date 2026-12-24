@@ -1,0 +1,10 @@
+import { mountClose, mountDepth, mountList, mountPatch, mountQueue, mountRepairs, mountRock, toCase } from '../cases.js';
+import { load } from '../lib.js';
+const d = await load('data/home.json'), cases = d.cases.map(toCase), at = (id) => document.getElementById(id);
+mountQueue(at('queue'), cases);
+mountList(at('list'), cases, { rows: 15, filters: true });
+mountClose(at('close'), d.close);
+mountDepth(at('depth'), d.depth);
+mountRock(at('rock'), d.rock);
+mountRepairs(at('repairs'), d.repairs);
+mountPatch(at('patch'), d.patch);

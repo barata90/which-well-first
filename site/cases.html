@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cases: who is still waiting?</title>
+<meta name="description" content="775 open serious well integrity cases from a public register, ranked with points you can move, and what the closed ones teach.">
+<meta name="author" content="Barata Amrin">
+<meta name="theme-color" content="#0d3b56">
+<link rel="canonical" href="https://which-well-first.vercel.app/cases.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cases: who is still waiting?">
+<meta property="og:description" content="775 open serious well integrity cases from a public register, ranked with points you can move, and what the closed ones teach.">
+<meta property="og:url" content="https://which-well-first.vercel.app/cases.html">
+<meta property="og:image" content="https://which-well-first.vercel.app/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="wrap bar">
+  <a class="name" href="./">Which well first?</a>
+  <nav aria-label="Pages"><ul><li><a href="limits.html">Limits</a></li><li><a href="pressure.html">Pressure</a></li><li><a href="cases.html" aria-current=page>Cases</a></li><li><a href="database.html">Database</a></li><li><a href="proof.html">Proof</a></li><li><a href="first-90-days.html">First 90 days</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="page wrap">
+  <h1>Who is still waiting?</h1>
+  <p class="lead">775 serious cases had no fix on file on 23 December 2026. This ranks them in the open, with a first step for each.</p>
+</div>
+<section><div class="wrap stack"><div id="queue"></div><p class="caption">One dot is one open serious case. The 90 days come from section 3.4 of <a href="https://www.aer.ca/documents/directives/directive-087.pdf">Directive 087</a>, Alberta Energy Regulator, August 2026.</p></div></section>
+<section><div class="wrap stack"><h2>The list</h2><p>Move the points to match what matters in your field. The list follows at once.</p><div id="list" class="gap-top"></div><p><a href="files/open-serious-cases.csv" download>Download the list</a> (CSV)</p></div></section>
+<section class="band"><div class="wrap">
+  <h2>What the closed cases teach</h2>
+  <div class="two wide-right gap-top" id="rock-or-pipe">
+    <div class="stack"><h3>Rock or pipe? The pressure gives it away</h3>
+      <p>Rock can hold back about as much pressure as it weighs, 22.6 kPa for every metre of depth. A vent that shows more can hardly be fed by the rock at its source, so look at the pipe first.</p>
+      <p>Above that line 65% of the cases were closed as a hole in the casing or a leaking wellhead seal, against 6% where a column of water could hold the pressure.</p>
+      <p>A second register says the same. 47% of the wells above the line have a casing failure on file within two years of the vent flow, against 7% below it.</p>
+      <p>750 of the 775 open serious cases have no source depth. It is the number to ask for first, because it says which crew to send.</p></div>
+    <div><p><b>Leaks that sat in the pipe, by pressure per metre of depth (kPa)</b></p><div id="rock" class="more"></div>
+      <p class="caption">5,708 closed vent flows and gas migrations with a pressure and a source depth. The thin lines show the 95% range. The depth is often written down after the visit, so this is a hint for the next one and does not replace it.</p></div>
+  </div>
+  <div class="two gap-top">
+    <div class="stack"><h3>New cases take longer to close</h3><p>Median days from report to close of a serious case, by the period in which it was reported. Of those reported since 2023, 75% were still open after 90 days. Fixes that nobody has typed in yet make the last years look slower than they were.</p><div id="close"></div><p class="caption">The years before 2003 are left out. 58% of the serious cases from 2000 to 2002 were typed in on the day they were closed.</p></div>
+    <div class="stack"><h3>One casing failure in five sits in the top 10 metres</h3><p>2,267 of 11,764 failures with a depth on file. Depth is counted from the rig floor, so these holes sit at or just under ground level, the cheapest place to look. Their share went from 7% of failures found in 1996 to 2005 to 30% since 2021.</p><div id="depth"></div></div>
+  </div>
+  <div class="gap-top stack">
+    <h3>Which repair lasts?</h3>
+    <p>Share of repaired wells that report another casing failure within five years, with the 95% range. After a steel patch it is 5.7%, after a cement squeeze 2.1%.</p>
+    <div id="repairs"></div>
+  </div>
+  <div class="two wide-right gap-top">
+    <div class="stack"><h3>Where the hole is makes the difference</h3>
+      <p>In the top 10 metres a patch holds as well as cement. Between 10 and 300 metres another failure follows 11.3% of patches and 2.6% of cement jobs. The same gap shows in every period since 2000.</p>
+      <p>Engineers pick a repair to suit the well, so part of the gap comes from the wells themselves. It is a reason to ask before the next deep patch.</p></div>
+    <div id="patch"></div>
+  </div>
+</div></section>
+<section class="after-band"><div class="wrap two">
+  <div class="stack">
+    <h2>How the points work</h2>
+    <p class="lead">Five things raise a case. The numbers sit in a table, so changing them is a decision on record.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>What</th><th>Points</th><th class="right">At most</th></tr></thead>
+    <tbody>
+      <tr><td>Time past the deadline</td><td>grows evenly for ten years after day 90</td><td class="right">30</td></tr>
+      <tr><td>Pressure when shut in</td><td>all from 3,000 kPa, 60% from 1,000, 30% from 300</td><td class="right">25</td></tr>
+      <tr><td>Flow</td><td>all from 300 m³ a day, the regulator’s own line for “serious”, half from 30</td><td class="right">20</td></tr>
+      <tr><td>Earlier casing failure</td><td>all if one is open in the same well, 60% if one was repaired</td><td class="right">15</td></tr>
+      <tr><td>What comes out</td><td>all for oil or condensate, 60% for water</td><td class="right">10</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Read it with care</h2>
+  <div class="facts gap-top">
+    <div><p><b>“No fix on file” is what the register says.</b> A repair may have been done and never typed in. 182 of these cases sit on wells marked abandoned, and for them the first step is a phone call.</p></div>
+    <div><p><b>A late case can be a permitted one.</b> The regulator can agree to defer a repair. The public file does not show that.</p></div>
+    <div><p><b>Some travel in a group.</b> 19 open cases were reported on one day, 30 October 1995, and 18 of them carry fresh water. One call may settle the lot.</p></div>
+    <div><p><b>200 cases have no pressure and no flow.</b> They rank low because nothing is known, which is a finding of its own. Filter the list for them.</p></div>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap two">
+    <div>
+      <p><b>Barata Amrin</b>, statistician at Statistics Indonesia. <a href="https://www.linkedin.com/in/barata-a-81b051b6/">LinkedIn</a>, <a href="https://github.com/barata90/which-well-first">code on GitHub</a>.</p>
+      <p class="soft">Built with Claude as pair programmer. The rules, the checks and the limits of each result are written down on the <a href="proof.html">proof page</a>.</p>
+    </div>
+    <div class="soft">
+      <p>Records: BSEE (United States), Equinor and the former Volve licence partners (Norway), Alberta Energy Regulator (Canada), read on 24 December 2026. This is not an official version of any register and none of these organisations endorses it. Company names are left out on purpose.</p>
+      <p>A portfolio project. Rules follow public guidance in simplified form; an engineer approves the limits of a real well.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/js/pages/cases.js"></script>
+</body>
+</html>

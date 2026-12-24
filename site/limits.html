@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits: how much can each gap hold?</title>
+<meta name="description" content="Look up the allowed pressure of 6,740 casing gaps in real offshore wells, or work out the limits of your own pipe.">
+<meta name="author" content="Barata Amrin">
+<meta name="theme-color" content="#0d3b56">
+<link rel="canonical" href="https://which-well-first.vercel.app/limits.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Limits: how much can each gap hold?">
+<meta property="og:description" content="Look up the allowed pressure of 6,740 casing gaps in real offshore wells, or work out the limits of your own pipe.">
+<meta property="og:url" content="https://which-well-first.vercel.app/limits.html">
+<meta property="og:image" content="https://which-well-first.vercel.app/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="wrap bar">
+  <a class="name" href="./">Which well first?</a>
+  <nav aria-label="Pages"><ul><li><a href="limits.html" aria-current=page>Limits</a></li><li><a href="pressure.html">Pressure</a></li><li><a href="cases.html">Cases</a></li><li><a href="database.html">Database</a></li><li><a href="proof.html">Proof</a></li><li><a href="first-90-days.html">First 90 days</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="page wrap">
+  <h1>How much can each gap hold?</h1>
+  <p class="lead">Look up one of 3,289 real offshore wells, or type in your own pipe. Each limit comes with its reason.</p>
+</div>
+<section><div class="wrap stack"><h2>Look up a real well</h2><div id="explorer" class="gap-top"></div></div></section>
+<section id="calculator" class="band"><div class="wrap stack"><h2>Try your own pipe</h2><p class="lead">Size, weight and steel are enough. Write the steel any way you like.</p><div id="own" class="gap-top"></div></div></section>
+<section class="after-band"><div class="wrap">
+  <h2>Where the numbers come from</h2>
+  <div class="two gap-top">
+    <div class="stack">
+      <h3>The rule</h3>
+      <p>The limit of a gap is the lowest of three numbers:</p>
+      <ol class="plan">
+        <li><span>50%</span><p>of the pressure at which the pipe around the gap bursts</p></li>
+        <li><span>80%</span><p>of the pressure at which the next pipe out bursts</p></li>
+        <li><span>75%</span><p>of the pressure at which the pipe inside the gap is crushed</p></li>
+      </ol>
+      <p>For the last pipe of the well, 30% takes the place of the 50%. US regulators published this rule for offshore wells in <a href="https://www.bsee.gov/sites/bsee.gov/files/notices-to-lessees-ntl/notices-to-lessees/09-g01.pdf">notice NTL 2009-G01</a>, taken from API RP 90.</p>
+      <h3 style="margin-top:36px">The strength of a pipe</h3>
+      <p>Burst and collapse follow from size, weight and steel with the API 5C3 formulas. Twenty-six common pipes were checked against published tables and agree within 10 psi.</p>
+    </div>
+    <div>
+      <details open><summary>What is left out, and why</summary><div>
+        <p>The gap between the tubing and the innermost casing (gap A). The tubing is not in this file, so its limit cannot be given.</p>
+        <p>Wear, corrosion and temperature. A limit from records is a starting point. The engineer lowers it when a survey says so.</p>
+        <p>Deep-water wells. Their wellheads sit on the seabed, so the outer gaps cannot be read from a platform. They are loaded, not rated.</p>
+      </div></details>
+      <details><summary>Choices on the safe side</summary><div>
+        <p>If a string has several sections, the weakest one counts.</p>
+        <p>High-collapse steels get the plain API collapse rating, which is lower than the maker’s own number.</p>
+        <p>If the steel cannot be read, no limit is given. 93 wells are on the call list for that reason or a similar one.</p>
+      </div></details>
+      <details><summary>Files to take away</summary><div>
+        <p><a href="files/annulus-limits.csv" download>All 6,887 gaps with their limits</a> (CSV)</p>
+        <p><a href="files/call-list-missing-pipe-data.csv" download>The call list: which pipe misses which item</a> (CSV)</p>
+      </div></details>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap two">
+    <div>
+      <p><b>Barata Amrin</b>, statistician at Statistics Indonesia. <a href="https://www.linkedin.com/in/barata-a-81b051b6/">LinkedIn</a>, <a href="https://github.com/barata90/which-well-first">code on GitHub</a>.</p>
+      <p class="soft">Built with Claude as pair programmer. The rules, the checks and the limits of each result are written down on the <a href="proof.html">proof page</a>.</p>
+    </div>
+    <div class="soft">
+      <p>Records: BSEE (United States), Equinor and the former Volve licence partners (Norway), Alberta Energy Regulator (Canada), read on 24 December 2026. This is not an official version of any register and none of these organisations endorses it. Company names are left out on purpose.</p>
+      <p>A portfolio project. Rules follow public guidance in simplified form; an engineer approves the limits of a real well.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/js/pages/limits.js"></script>
+</body>
+</html>

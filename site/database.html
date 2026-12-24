@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database: ask it yourself</title>
+<meta name="description" content="Fifteen tables with 54,288 real well integrity cases, running in the browser. The same database for SQL Server and Microsoft Access.">
+<meta name="author" content="Barata Amrin">
+<meta name="theme-color" content="#0d3b56">
+<link rel="canonical" href="https://which-well-first.vercel.app/database.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Database: ask it yourself">
+<meta property="og:description" content="Fifteen tables with 54,288 real well integrity cases, running in the browser. The same database for SQL Server and Microsoft Access.">
+<meta property="og:url" content="https://which-well-first.vercel.app/database.html">
+<meta property="og:image" content="https://which-well-first.vercel.app/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="wrap bar">
+  <a class="name" href="./">Which well first?</a>
+  <nav aria-label="Pages"><ul><li><a href="limits.html">Limits</a></li><li><a href="pressure.html">Pressure</a></li><li><a href="cases.html">Cases</a></li><li><a href="database.html" aria-current=page>Database</a></li><li><a href="proof.html">Proof</a></li><li><a href="first-90-days.html">First 90 days</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="page wrap">
+  <h1>Ask the database</h1>
+  <p class="lead">This is the whole thing, running in your browser: 50,378 wells, 54,288 cases and every pipe on record. Pick a question or write your own.</p>
+</div>
+<section><div class="wrap"><div id="sql"></div></div></section>
+<section class="band"><div class="wrap stack">
+  <h2>How it fits together</h2>
+  <p class="lead">A well has pipes, gaps, readings and cases. Everything else explains those four.</p>
+  <div id="model" class="gap-top"></div>
+  <div class="facts gap-top">
+    <div><p><b>Nothing is stored twice.</b> A limit is worked out from the pipe each time it is asked for. Correct one weight and every limit that depends on it is right at once.</p></div>
+    <div><p><b>Nothing gets lost.</b> Each file must balance: read equals loaded plus repeats plus left out. The database refuses a load that does not add up.</p></div>
+    <div><p><b>Nothing is hidden.</b> Every pipe and case keeps the line number of the file it came from, so any number can be walked back to its source.</p></div>
+  </div>
+</div></section>
+<section class="after-band"><div class="wrap two wide-right">
+  <div class="stack">
+    <h2>Four engines, one answer</h2>
+    <p>The rules were written once in Python and then again for each place they have to run. All answers were compared, row by row.</p>
+    <div class="buttons"><a class="button solid" href="files/well-records-access.zip" download>Access file, 5.3 MB</a><a class="button" href="files/well-records-sql-server.zip" download>SQL Server scripts</a></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Engine</th><th>What was compared</th><th class="right">Rows</th><th class="right">Different</th></tr></thead>
+    <tbody>
+      <tr><td>SQL Server 2022</td><td>limit and weak spot of every gap</td><td class="right">6,887</td><td class="right">0</td></tr>
+      <tr><td>SQL Server 2022</td><td>points of every open serious case</td><td class="right">775</td><td class="right">0</td></tr>
+      <tr><td>SQL Server 2022</td><td>rock or pipe, every case with a depth</td><td class="right">5,768</td><td class="right">0</td></tr>
+      <tr><td>Access file</td><td>limit of every gap that has one</td><td class="right">6,740</td><td class="right">0</td></tr>
+      <tr><td>Access file</td><td>days open of every serious case</td><td class="right">775</td><td class="right">0</td></tr>
+      <tr><td>Your browser</td><td>limits, points, shut-ins and steel spellings</td><td class="right">8,710</td><td class="right">0</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">184,338 rows were loaded into SQL Server 2022. The Access file was written and queried with open-source tools (Jackcess and UCanAccess); it has not been opened in desktop Access yet.</p></div>
+</div></section>
+<section><div class="wrap">
+  <h2>The same rule in three dialects</h2>
+  <div class="gap-top">
+    <details open><summary>SQL Server: how much may each gap hold?</summary><div><pre><code>CREATE OR ALTER VIEW pub.v_annulus_limit AS
+WITH part AS (
+    SELECT a.annulus_id, a.well_id, a.name, o.od_in AS outer_od_in, i.od_in AS inner_od_in, n.od_in AS next_od_in, n.string_id,
+           CASE WHEN n.string_id IS NULL THEN 0.30 ELSE 0.50 END * o.burst_psi AS outer_part_psi,
+           0.80 * n.burst_psi    AS next_part_psi,
+           0.75 * i.collapse_psi AS inner_part_psi,
+           COALESCE(o.problem, i.problem, n.problem) AS problem
+    FROM pub.annulus a
+    JOIN pub.casing_string o ON o.string_id = a.outer_string_id
+    JOIN pub.casing_string i ON i.string_id = a.inner_string_id
+    LEFT JOIN pub.casing_string n ON n.string_id = a.next_string_id
+)
+SELECT p.annulus_id, p.well_id, w.well_ref, w.area, p.name, p.outer_od_in, p.inner_od_in, p.next_od_in,
+       CASE WHEN p.problem IS NULL THEN LEAST(p.outer_part_psi, p.next_part_psi, p.inner_part_psi) END AS limit_psi,   -- LEAST skips NULLs
+       CASE WHEN p.problem IS NOT NULL THEN NULL
+            WHEN p.inner_part_psi &lt; LEAST(p.outer_part_psi, p.next_part_psi) THEN &#x27;inner casing collapse&#x27;
+            WHEN p.string_id IS NULL THEN &#x27;last casing burst&#x27;
+            WHEN p.next_part_psi &lt; p.outer_part_psi THEN &#x27;next casing burst&#x27;
+            ELSE &#x27;outer casing burst&#x27; END AS governed_by,
+       p.problem
+FROM part p
+JOIN pub.well w ON w.well_id = p.well_id;</code></pre></div></details>
+    <details><summary>Access: the same question without LEAST()</summary><div><pre><code>SELECT p.annulus_id, p.well_ref, p.area, p.name,
+       IIf(p.outer_part &lt;= p.next_part, IIf(p.outer_part &lt;= p.inner_part, p.outer_part, p.inner_part),
+                                        IIf(p.next_part &lt;= p.inner_part, p.next_part, p.inner_part)) AS limit_psi
+FROM (
+    SELECT a.annulus_id, w.well_ref, w.area, a.name,
+           IIf(n.string_id Is Null, 0.3 * o.burst_psi, 0.5 * o.burst_psi) AS outer_part,
+           IIf(n.string_id Is Null, o.burst_psi, 0.8 * n.burst_psi) AS next_part,
+           0.75 * i.collapse_psi AS inner_part
+    FROM (((annulus AS a INNER JOIN well AS w ON a.well_id = w.well_id)
+          INNER JOIN casing_string AS o ON a.outer_string_id = o.string_id)
+          INNER JOIN casing_string AS i ON a.inner_string_id = i.string_id)
+          LEFT JOIN casing_string AS n ON a.next_string_id = n.string_id
+    WHERE o.problem Is Null AND i.problem Is Null AND n.problem Is Null
+) AS p;</code></pre></div></details>
+    <details><summary>SQL Server: changing the ranking needs a reason</summary><div><pre><code>CREATE OR ALTER PROCEDURE pub.usp_ChangePriorityPoints @Factor VARCHAR(10), @Label VARCHAR(30), @Points FLOAT, @Reason NVARCHAR(400) AS
+BEGIN
+    SET NOCOUNT ON; SET XACT_ABORT ON;
+    IF LEN(TRIM(COALESCE(@Reason, &#x27;&#x27;))) &lt; 10 THROW 50002, &#x27;Write down why the points change (at least 10 characters).&#x27;, 1;
+    BEGIN TRANSACTION;
+    UPDATE pub.priority_rule SET points = @Points
+    OUTPUT inserted.factor, inserted.label, deleted.points, inserted.points, @Reason INTO pub.priority_rule_log (factor, label, old_points, new_points, reason)
+    WHERE factor = @Factor AND label = @Label;
+    IF @@ROWCOUNT = 0 THROW 50003, &#x27;There is no such rule.&#x27;, 1;
+    COMMIT;
+END;</code></pre></div></details>
+    <details><summary>SQL Server: a table that protects itself</summary><div><pre><code>CREATE TABLE pub.annulus (
+    annulus_id      INT          NOT NULL CONSTRAINT pk_annulus PRIMARY KEY,
+    well_id         INT          NOT NULL CONSTRAINT fk_annulus_well REFERENCES pub.well(well_id),
+    name            CHAR(1)      NOT NULL CONSTRAINT ck_annulus_name CHECK (name IN (&#x27;B&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, &#x27;E&#x27;, &#x27;F&#x27;, &#x27;G&#x27;)),
+    outer_string_id INT          NOT NULL CONSTRAINT fk_annulus_outer REFERENCES pub.casing_string(string_id),
+    inner_string_id INT          NOT NULL CONSTRAINT fk_annulus_inner REFERENCES pub.casing_string(string_id),
+    next_string_id  INT          NULL     CONSTRAINT fk_annulus_next REFERENCES pub.casing_string(string_id),
+    CONSTRAINT uq_annulus UNIQUE (well_id, name),
+    CONSTRAINT ck_annulus_strings CHECK (outer_string_id &lt;&gt; inner_string_id)
+);</code></pre></div></details>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap two">
+    <div>
+      <p><b>Barata Amrin</b>, statistician at Statistics Indonesia. <a href="https://www.linkedin.com/in/barata-a-81b051b6/">LinkedIn</a>, <a href="https://github.com/barata90/which-well-first">code on GitHub</a>.</p>
+      <p class="soft">Built with Claude as pair programmer. The rules, the checks and the limits of each result are written down on the <a href="proof.html">proof page</a>.</p>
+    </div>
+    <div class="soft">
+      <p>Records: BSEE (United States), Equinor and the former Volve licence partners (Norway), Alberta Energy Regulator (Canada), read on 24 December 2026. This is not an official version of any register and none of these organisations endorses it. Company names are left out on purpose.</p>
+      <p>A portfolio project. Rules follow public guidance in simplified form; an engineer approves the limits of a real well.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/js/pages/database.js"></script>
+</body>
+</html>

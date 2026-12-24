@@ -1,0 +1,51 @@
+<!-- title: Database: ask it yourself -->
+<!-- description: Fifteen tables with {{x.register_records|int}} real well integrity cases, running in the browser. The same database for SQL Server and Microsoft Access. -->
+<div class="page wrap">
+  <h1>Ask the database</h1>
+  <p class="lead">This is the whole thing, running in your browser: {{wells_total|int}} wells, {{x.register_records|int}} cases and every pipe on record. Pick a question or write your own.</p>
+</div>
+<section><div class="wrap"><div id="sql"></div></div></section>
+<section class="band"><div class="wrap stack">
+  <h2>How it fits together</h2>
+  <p class="lead">A well has pipes, gaps, readings and cases. Everything else explains those four.</p>
+  <div id="model" class="gap-top"></div>
+  <div class="facts gap-top">
+    <div><p><b>Nothing is stored twice.</b> A limit is worked out from the pipe each time it is asked for. Correct one weight and every limit that depends on it is right at once.</p></div>
+    <div><p><b>Nothing gets lost.</b> Each file must balance: read equals loaded plus repeats plus left out. The database refuses a load that does not add up.</p></div>
+    <div><p><b>Nothing is hidden.</b> Every pipe and case keeps the line number of the file it came from, so any number can be walked back to its source.</p></div>
+  </div>
+</div></section>
+<section class="after-band"><div class="wrap two wide-right">
+  <div class="stack">
+    <h2>Four engines, one answer</h2>
+    <p>The rules were written once in Python and then again for each place they have to run. All answers were compared, row by row.</p>
+    <div class="buttons"><a class="button solid" href="files/well-records-access.zip" download>Access file, {{x.access_mb|dec1}} MB</a><a class="button" href="files/well-records-sql-server.zip" download>SQL Server scripts</a></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Engine</th><th>What was compared</th><th class="right">Rows</th><th class="right">Different</th></tr></thead>
+    <tbody>
+      <tr><td>SQL Server 2022</td><td>limit and weak spot of every gap</td><td class="right">{{engines.sqlserver.limits.compared|int}}</td><td class="right">{{engines.sqlserver.limits.different|int}}</td></tr>
+      <tr><td>SQL Server 2022</td><td>points of every open serious case</td><td class="right">{{engines.sqlserver.priority.compared|int}}</td><td class="right">{{engines.sqlserver.priority.different|int}}</td></tr>
+      <tr><td>SQL Server 2022</td><td>rock or pipe, every case with a depth</td><td class="right">{{engines.sqlserver.rock_or_pipe.compared|int}}</td><td class="right">{{engines.sqlserver.rock_or_pipe.different|int}}</td></tr>
+      <tr><td>Access file</td><td>limit of every gap that has one</td><td class="right">{{engines.msaccess.limits.compared|int}}</td><td class="right">{{engines.msaccess.limits.different|int}}</td></tr>
+      <tr><td>Access file</td><td>days open of every serious case</td><td class="right">{{engines.msaccess.open_serious.compared|int}}</td><td class="right">{{engines.msaccess.open_serious.different|int}}</td></tr>
+      <tr><td>Your browser</td><td>limits, points, shut-ins and steel spellings</td><td class="right">{{x.browser_rows|int}}</td><td class="right">0</td></tr>
+    </tbody>
+  </table>
+  <p class="caption">{{x.sql_rows|int}} rows were loaded into SQL Server 2022. The Access file was written and queried with open-source tools (Jackcess and UCanAccess); it has not been opened in desktop Access yet.</p></div>
+</div></section>
+<section><div class="wrap">
+  <h2>The same rule in three dialects</h2>
+  <div class="gap-top">
+    <details open><summary>SQL Server: how much may each gap hold?</summary><div>[[code|sql/public/sqlserver/02_views_procs.sql|CREATE OR ALTER VIEW pub.v_annulus_limit|GO]]</div></details>
+    <details><summary>Access: the same question without LEAST()</summary><div>[[code|sql/public/msaccess/queries.sql|SELECT p.annulus_id|-- name: qryOpenSerious]]</div></details>
+    <details><summary>SQL Server: changing the ranking needs a reason</summary><div>[[code|sql/public/sqlserver/02_views_procs.sql|CREATE OR ALTER PROCEDURE pub.usp_ChangePriorityPoints|GO]]</div></details>
+    <details><summary>SQL Server: a table that protects itself</summary><div>[[code|sql/public/sqlserver/01_schema.sql|CREATE TABLE pub.annulus|CREATE TABLE pub.daily_reading]]</div></details>
+  </div>
+</div></section>
+<script type="module">
+import { mountModel } from './assets/js/model.js';
+import { mountSql } from './assets/js/sql-lab.js';
+mountModel(document.getElementById('model'), {{x.counts|json}});
+mountSql(document.getElementById('sql')).run();
+</script>

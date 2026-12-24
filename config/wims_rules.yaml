@@ -1,0 +1,89 @@
+# =====================================================================
+# WIMS rule book (single source of truth for thresholds and criteria)
+# ---------------------------------------------------------------------
+# Every number used by the rule engine, the SQL views and the analytics
+# comes from this file. A change here is a controlled change: it goes
+# through the WIMS change-request log (docs/wims_focal_point_playbook.md)
+# and must be approved by the well integrity engineer.
+#
+# The values below are illustrative defaults for a portfolio data set.
+# They follow the structure of public guidance (API RP 90-1 for annular
+# casing pressure, API RP 14B for SSSV leak acceptance, ISO 16530-1 for
+# barrier envelopes) but they are NOT a substitute for an operator's
+# well integrity standard.
+# =====================================================================
+
+study:
+  start_date: "2024-01-01"
+  end_date: "2025-12-31"
+  as_of_date: "2025-12-31"
+  wims_go_live_onshore: "2025-01-01"   # onshore data before this date comes from legacy logbooks
+  history_start: "2024-06-30"          # trend charts start after the first full test cycle (simulation warm-up)
+  random_seed: 42
+
+mawop:
+  # Simplified MAWOP after API RP 90 (fixed platform wells): the lowest of
+  pct_outer_string_burst: 0.50        # 50 % of MIYP of the outer string of the annulus
+  pct_next_outer_string_burst: 0.80   # 80 % of MIYP of the next outer string
+  pct_inner_string_collapse: 0.75     # 75 % of collapse rating of the inner string
+
+annulus_pressure:
+  monitor_threshold_psi: 100          # at or below: low risk, monitor only
+  approach_ratio_of_mawop: 0.80       # above this share of MAWOP: ORANGE
+  bleed_trigger_ratio_of_mawop: 0.60  # operator bleeds the annulus above this share
+
+diagnostic_test:
+  # Bleed-down / build-up test classification
+  max_bleed_hours: 24                 # annulus should bleed to ~0 psi within this time
+  zero_tolerance_psi: 10              # "bled to zero" if final pressure <= this value
+  buildup_abs_psi: 50                 # 24 h build-up above this ...
+  buildup_ratio_of_initial: 0.10      # ... or above this share of the initial pressure
+  # A build-up below both limits with liquid or no returns is classed THERMAL.
+
+barrier_tests:
+  leading_indicator_ratio: 0.50       # PASS with leak > 50 % of acceptance -> LOW anomaly (watch item)
+  on_time_grace_days: 0               # tests later than due_date + grace are "late"
+
+element_types:
+  # element_type: [description, default envelope, severity when failed]
+  SCSSV: ["Surface-controlled subsurface safety valve", PRIMARY,   HIGH]
+  LMV:   ["Lower master valve (christmas tree)",         SECONDARY, HIGH]
+  UMV:   ["Upper master valve (christmas tree)",         SECONDARY, MEDIUM]
+  PWV:   ["Production / injection wing valve",           SECONDARY, MEDIUM]
+  AAV:   ["Annulus access valve (wellhead outlet)",      SECONDARY, MEDIUM]
+
+test_requirements:
+  # Acceptance: API RP 14B allowable SSSV leakage is 400 cc/min liquid or
+  # 15 scf/min gas. The same criterion is ASSUMED here for tree and annulus
+  # valves; replace with the operator standard.
+  #             interval_days        accept_liquid_ccmin  accept_gas_scfmin
+  SCSSV: {OFFSHORE: 180, ONSHORE: 180, liquid: 400, gas: 15}
+  LMV:   {OFFSHORE: 180, ONSHORE: 365, liquid: 400, gas: 15}
+  UMV:   {OFFSHORE: 180, ONSHORE: 365, liquid: 400, gas: 15}
+  PWV:   {OFFSHORE: 180, ONSHORE: 365, liquid: 400, gas: 15}
+  AAV:   {OFFSHORE: 365, ONSHORE: 365, liquid: 400, gas: 15}
+
+integrity_categories:
+  # Evaluated top-down, first match wins (see src/wims/rules.py and
+  # sql/sqlite/integrity_status.sql, kept in parity by tests/test_rules.py)
+  - {code: RED_ABOVE_MAWOP,          category: RED,    text: "Latest valid annulus pressure above MAWOP"}
+  - {code: RED_DUAL_ENVELOPE,        category: RED,    text: "Open MEDIUM/HIGH breach in both primary and secondary envelopes"}
+  - {code: ORANGE_SINGLE_ENVELOPE,   category: ORANGE, text: "Open MEDIUM/HIGH breach in one envelope (failed element or confirmed SCP)"}
+  - {code: ORANGE_APPROACHING_MAWOP, category: ORANGE, text: "Latest valid annulus pressure above 80 % of MAWOP"}
+  - {code: YELLOW_OVERDUE_TEST,      category: YELLOW, text: "At least one barrier test overdue"}
+  - {code: YELLOW_ANNULUS_ABOVE_100, category: YELLOW, text: "Annulus pressure above the 100 psi monitoring threshold"}
+  - {code: YELLOW_LOW_ANOMALY,       category: YELLOW, text: "Open LOW anomaly (watch item)"}
+  - {code: GREEN,                    category: GREEN,  text: "No open breach, limits respected, tests up to date"}
+
+risk:
+  # Consequence (1-5): base 1 plus one point per factor, capped at 5
+  consequence_factors: [offshore, manned_facility, gas_service, h2s]
+  # Likelihood (1-5) drivers, highest applicable level wins
+  likelihood_levels:
+    5: "Above MAWOP, or breach in both envelopes"
+    4: "Breach in one envelope, or SCP build-up model projects pressure above MAWOP"
+    3: "Above 80 % of MAWOP, confirmed SCP within limits, or P(failure in 12 months) of a critical valve >= 25 %"
+    2: "Overdue test, annulus above 100 psi, or leak-rate watch item"
+    1: "None of the above"
+  critical_failure_probability: 0.25
+  priority_bands: {VERY_HIGH: 15, HIGH: 10, MEDIUM: 5}

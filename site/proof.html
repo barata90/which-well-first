@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof: how I know it is right</title>
+<meta name="description" content="Every check behind the numbers on this site, the twelve questions asked of the data, the sources and the limits of the work.">
+<meta name="author" content="Barata Amrin">
+<meta name="theme-color" content="#0d3b56">
+<link rel="canonical" href="https://which-well-first.vercel.app/proof.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proof: how I know it is right">
+<meta property="og:description" content="Every check behind the numbers on this site, the twelve questions asked of the data, the sources and the limits of the work.">
+<meta property="og:url" content="https://which-well-first.vercel.app/proof.html">
+<meta property="og:image" content="https://which-well-first.vercel.app/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="wrap bar">
+  <a class="name" href="./">Which well first?</a>
+  <nav aria-label="Pages"><ul><li><a href="limits.html">Limits</a></li><li><a href="pressure.html">Pressure</a></li><li><a href="cases.html">Cases</a></li><li><a href="database.html">Database</a></li><li><a href="proof.html" aria-current=page>Proof</a></li><li><a href="first-90-days.html">First 90 days</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="page wrap">
+  <h1>How I know it is right</h1>
+  <p class="lead">Each result was checked against something independent of it. This page lists the checks, the faults found in the data and what the work cannot tell you.</p>
+</div>
+<section><div class="wrap stack">
+  <h2>The checks</h2>
+  <div class="scroll gap-top"><table>
+    <thead><tr><th>What</th><th>Checked against</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Burst and collapse of a pipe</td><td>Published ratings of 26 common API pipes, from two manufacturers’ tables</td><td>Within 10 psi on all of them</td></tr>
+      <tr><td>The limit rule</td><td>The regulator’s own notice, NTL 2009-G01</td><td>Same percentages, same order</td></tr>
+      <tr><td>6,740 limits</td><td>Python, SQL Server, Access and the browser</td><td>No difference in any row</td></tr>
+      <tr><td>Heat or leak</td><td>Nine simulated fields with known answers</td><td>138 of 142 leaking gaps found, 288 of 290 healthy ones cleared</td></tr>
+      <tr><td>Points of 775 cases</td><td>Python, SQL Server and the browser</td><td>No difference in any row</td></tr>
+      <tr><td>Rock or pipe</td><td>A second register, casing failures in the same well within two years</td><td>47% above the line, 7% below it</td></tr>
+      <tr><td>Sentences that state a finding</td><td>The database, on every run</td><td>A test fails when the data stop supporting one</td></tr>
+      <tr><td>Rows from four files</td><td>The files themselves</td><td>473,387 read, every one loaded, repeated or left out with a reason</td></tr>
+      <tr><td>Numbers on these pages</td><td>The pipeline that produced them</td><td>Filled in by the build; a page with an unknown number is not built</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+<section id="quality" class="band"><div class="wrap stack">
+  <h2>Twelve questions for the data</h2>
+  <p class="lead">They run on every load. Each has an owner, because a fault without an owner stays.</p>
+  <div class="scroll gap-top"><table>
+    <thead><tr><th>Question</th><th class="right">Found</th><th>What happens then</th><th>Who fixes it</th></tr></thead>
+    <tbody><tr><td>Was the case closed before it was found or reported?</td><td class="right">4,868</td><td>Kept, but left out of every time-to-close figure.</td><td>Register owner</td></tr><tr><td>Was the case reported and closed on the same day?</td><td class="right">4,861</td><td>Kept. Common before 2003 and rare since, so time to close starts with the cases reported in 2003.</td><td>Register owner</td></tr><tr><td>Is the size, weight or steel of the pipe missing?</td><td class="right">3,182</td><td>No rating is guessed. The well goes on the call list.</td><td>Well engineering</td></tr><tr><td>Were a hundred or more cases closed on the same day?</td><td class="right">1,951</td><td>Read as a system load. Left out of every time-to-close figure.</td><td>System administrator</td></tr><tr><td>Does the register itself call the record a typing error?</td><td class="right">1,655</td><td>Left out of every figure.</td><td>Register owner</td></tr><tr><td>Is there a code of an older system that nobody translated?</td><td class="right">1,379</td><td>Kept and counted as &#x27;not converted&#x27;.</td><td>System administrator</td></tr><tr><td>Is there text that cannot be read as a steel?</td><td class="right">292</td><td>Left without a rating until a person has looked at it.</td><td>Well engineering</td></tr><tr><td>Was the failure found before the well was drilled?</td><td class="right">274</td><td>Kept, but not used for age at failure.</td><td>Register owner</td></tr><tr><td>Is there an open serious case without a pressure or a flow?</td><td class="right">200</td><td>Ranked on age, fluid and history only. The first job is a measurement.</td><td>Field operations</td></tr><tr><td>Is a closed case missing its closing date?</td><td class="right">193</td><td>Kept, but left out of every time-to-close figure.</td><td>Register owner</td></tr><tr><td>Is a serious case still open on a well marked abandoned?</td><td class="right">182</td><td>Stays on the list. One call settles whether the fix was never typed in.</td><td>Field operations</td></tr><tr><td>Does a gauge read exactly zero for a month while the well produces?</td><td class="right">1</td><td>Read as &#x27;no gauge&#x27;, never as &#x27;no pressure&#x27;.</td><td>Instrument team</td></tr></tbody>
+  </table></div>
+</div></section>
+<section class="after-band"><div class="wrap two">
+  <div class="stack" id="simulator">
+    <h2>A field with an answer sheet</h2>
+    <p class="lead">I found no operator that publishes its valve tests, barriers and work orders. So I built a simulated field of 160 wells that has all of them, and where the truth is known.</p>
+    <p>The rule on heat and leaks was graded there. It also shows a complete well integrity system at work: 20 tables, 17 data checks, traffic-light status, valve tests, reliability and risk. Its status rules gave the same answer in Python and SQL Server for every well in every month.</p>
+    <p><a class="button" href="simulator/">Open the simulated field</a></p>
+  </div>
+  <div class="stack">
+    <h2>What this cannot tell you</h2>
+    <p>Whether a given well is safe. The limits come from pipe records without wear or corrosion, and an engineer approves them.</p>
+    <p>Whether a late case broke a rule. The public register does not show permitted delays, and a repair may be missing from the file.</p>
+    <p>How the rule on heat behaves on leaking wells in real life. The North Sea wells in the open data turned out to be tight, so leaks were tested on simulated fields only.</p>
+    <p>Why one repair outlasts another. The register shows what happened next, and the wells behind each repair differ.</p>
+  </div>
+</div></section>
+<section><div class="wrap stack">
+  <h2>Where the records come from</h2>
+  <div class="scroll gap-top"><table>
+    <thead><tr><th>File</th><th>Publisher</th><th>Read on</th><th>Terms</th></tr></thead>
+    <tbody><tr><td><a href="https://www.data.bsee.gov/Well/eWellWAR/Default.aspx">eWell Well Activity Reports, tubular summaries</a></td><td>Bureau of Safety and Environmental Enforcement (BSEE), United States</td><td class="nowrap">24 December 2026</td><td>US government public data. Contact names and phone numbers in the file are never read.</td></tr><tr><td><a href="https://www.equinor.com/energy/volve-data-sharing">Volve field, daily production data</a></td><td>Equinor and the former Volve licence partners</td><td class="nowrap">24 December 2026</td><td>Equinor Open Data Licence. Study and research use, name the owners, no resale. Read from a public copy on GitHub.</td></tr><tr><td><a href="https://www.aer.ca/data-and-performance-reports/activity-and-data/lists-and-activities/general-well-data">Vent Flow and Gas Migration Report</a></td><td>Alberta Energy Regulator (AER), Canada</td><td class="nowrap">24 December 2026</td><td>AER copyright. Non-commercial reproduction with the AER named as source. Not an official version and not endorsed by the AER.</td></tr><tr><td><a href="https://www.aer.ca/data-and-performance-reports/activity-and-data/lists-and-activities/general-well-data">Well Casing Failures Report</a></td><td>Alberta Energy Regulator (AER), Canada</td><td class="nowrap">24 December 2026</td><td>AER copyright. Non-commercial reproduction with the AER named as source. Not an official version and not endorsed by the AER.</td></tr></tbody>
+  </table></div>
+  <p class="caption">Contact names and phone numbers in the US file are never read. Company names in the Alberta files are left out of everything published here, because the subject is the method.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap two">
+    <div>
+      <p><b>Barata Amrin</b>, statistician at Statistics Indonesia. <a href="https://www.linkedin.com/in/barata-a-81b051b6/">LinkedIn</a>, <a href="https://github.com/barata90/which-well-first">code on GitHub</a>.</p>
+      <p class="soft">Built with Claude as pair programmer. The rules, the checks and the limits of each result are written down on the <a href="proof.html">proof page</a>.</p>
+    </div>
+    <div class="soft">
+      <p>Records: BSEE (United States), Equinor and the former Volve licence partners (Norway), Alberta Energy Regulator (Canada), read on 24 December 2026. This is not an official version of any register and none of these organisations endorses it. Company names are left out on purpose.</p>
+      <p>A portfolio project. Rules follow public guidance in simplified form; an engineer approves the limits of a real well.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

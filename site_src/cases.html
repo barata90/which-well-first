@@ -1,0 +1,72 @@
+<!-- title: Cases: who is still waiting? -->
+<!-- description: {{register.open_serious|int}} open serious well integrity cases from a public register, ranked with points you can move, and what the closed ones teach. -->
+<div class="page wrap">
+  <h1>Who is still waiting?</h1>
+  <p class="lead">{{register.open_serious|int}} serious cases had no fix on file on {{as_of|day}}. This ranks them in the open, with a first step for each.</p>
+</div>
+<section><div class="wrap stack"><div id="queue"></div><p class="caption">One dot is one open serious case. The 90 days come from section 3.4 of <a href="https://www.aer.ca/documents/directives/directive-087.pdf">Directive 087</a>, Alberta Energy Regulator, August 2026.</p></div></section>
+<section><div class="wrap stack"><h2>The list</h2><p>Move the points to match what matters in your field. The list follows at once.</p><div id="list" class="gap-top"></div><p><a href="files/open-serious-cases.csv" download>Download the list</a> (CSV)</p></div></section>
+<section class="band"><div class="wrap">
+  <h2>What the closed cases teach</h2>
+  <div class="two wide-right gap-top" id="rock-or-pipe">
+    <div class="stack"><h3>Rock or pipe? The pressure gives it away</h3>
+      <p>Rock can hold back about as much pressure as it weighs, {{register.rock_or_pipe.rock}} kPa for every metre of depth. A vent that shows more can hardly be fed by the rock at its source, so look at the pipe first.</p>
+      <p>Above that line {{register.rock_or_pipe.above_rock.share|pct}} of the cases were closed as a hole in the casing or a leaking wellhead seal, against {{register.rock_or_pipe.below_water.share|pct}} where a column of water could hold the pressure.</p>
+      <p>A second register says the same. {{register.rock_or_pipe.above_rock.other_register|pct}} of the wells above the line have a casing failure on file within two years of the vent flow, against {{register.rock_or_pipe.below_water.other_register|pct}} below it.</p>
+      <p>{{register.open_serious_without_depth|int}} of the {{register.open_serious|int}} open serious cases have no source depth. It is the number to ask for first, because it says which crew to send.</p></div>
+    <div><p><b>Leaks that sat in the pipe, by pressure per metre of depth (kPa)</b></p><div id="rock" class="more"></div>
+      <p class="caption">{{register.rock_or_pipe.cases|int}} closed vent flows and gas migrations with a pressure and a source depth. The thin lines show the 95% range. The depth is often written down after the visit, so this is a hint for the next one and does not replace it.</p></div>
+  </div>
+  <div class="two gap-top">
+    <div class="stack"><h3>New cases take longer to close</h3><p>Median days from report to close of a serious case, by the period in which it was reported. Of those reported since 2023, {{x.close_last.open_after_90d|pct}} were still open after 90 days. Fixes that nobody has typed in yet make the last years look slower than they were.</p><div id="close"></div><p class="caption">The years before {{register.same_day.first_year}} are left out. {{register.same_day.share_before|pct}} of the serious cases from 2000 to 2002 were typed in on the day they were closed.</p></div>
+    <div class="stack"><h3>One casing failure in five sits in the top 10 metres</h3><p>{{register.failure_depth.within_10m|int}} of {{register.failure_depth.with_depth|int}} failures with a depth on file. Depth is counted from the rig floor, so these holes sit at or just under ground level, the cheapest place to look. Their share went from {{x.top10_first.share_10m|pct}} of failures found in 1996 to 2005 to {{x.top10_last.share_10m|pct}} since 2021.</p><div id="depth"></div></div>
+  </div>
+  <div class="gap-top stack">
+    <h3>Which repair lasts?</h3>
+    <p>Share of repaired wells that report another casing failure within five years, with the 95% range. After a steel patch it is {{x.repair.casing_patch.within_5y|pct1}}, after a cement squeeze {{x.repair.cement_squeeze.within_5y|pct1}}.</p>
+    <div id="repairs"></div>
+  </div>
+  <div class="two wide-right gap-top">
+    <div class="stack"><h3>Where the hole is makes the difference</h3>
+      <p>In the top 10 metres a patch holds as well as cement. Between 10 and 300 metres another failure follows {{x.shallow.patch.within_5y|pct1}} of patches and {{x.shallow.cement.within_5y|pct1}} of cement jobs. The same gap shows in every period since 2000.</p>
+      <p>Engineers pick a repair to suit the well, so part of the gap comes from the wells themselves. It is a reason to ask before the next deep patch.</p></div>
+    <div id="patch"></div>
+  </div>
+</div></section>
+<section class="after-band"><div class="wrap two">
+  <div class="stack">
+    <h2>How the points work</h2>
+    <p class="lead">Five things raise a case. The numbers sit in a table, so changing them is a decision on record.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>What</th><th>Points</th><th class="right">At most</th></tr></thead>
+    <tbody>
+      <tr><td>Time past the deadline</td><td>grows evenly for ten years after day 90</td><td class="right">30</td></tr>
+      <tr><td>Pressure when shut in</td><td>all from 3,000 kPa, 60% from 1,000, 30% from 300</td><td class="right">25</td></tr>
+      <tr><td>Flow</td><td>all from 300 m³ a day, the regulator’s own line for “serious”, half from 30</td><td class="right">20</td></tr>
+      <tr><td>Earlier casing failure</td><td>all if one is open in the same well, 60% if one was repaired</td><td class="right">15</td></tr>
+      <tr><td>What comes out</td><td>all for oil or condensate, 60% for water</td><td class="right">10</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Read it with care</h2>
+  <div class="facts gap-top">
+    <div><p><b>“No fix on file” is what the register says.</b> A repair may have been done and never typed in. {{register.open_serious_on_abandoned|int}} of these cases sit on wells marked abandoned, and for them the first step is a phone call.</p></div>
+    <div><p><b>A late case can be a permitted one.</b> The regulator can agree to defer a repair. The public file does not show that.</p></div>
+    <div><p><b>Some travel in a group.</b> {{register.largest_batch.cases|int}} open cases were reported on one day, {{register.largest_batch.date|day}}, and {{register.largest_batch.fresh_water|int}} of them carry fresh water. One call may settle the lot.</p></div>
+    <div><p><b>{{dq.P08|int}} cases have no pressure and no flow.</b> They rank low because nothing is known, which is a finding of its own. Filter the list for them.</p></div>
+  </div>
+</div></section>
+<script type="module">
+import { mountClose, mountDepth, mountList, mountPatch, mountQueue, mountRepairs, mountRock, toCase } from './assets/js/cases.js';
+import { load } from './assets/js/lib.js';
+const d = await load('data/home.json'), cases = d.cases.map(toCase), at = (id) => document.getElementById(id);
+mountQueue(at('queue'), cases);
+mountList(at('list'), cases, { rows: 15, filters: true });
+mountClose(at('close'), d.close);
+mountDepth(at('depth'), d.depth);
+mountRock(at('rock'), d.rock);
+mountRepairs(at('repairs'), d.repairs);
+mountPatch(at('patch'), d.patch);
+</script>

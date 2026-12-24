@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressure: is it heat or a leak?</title>
+<meta name="description" content="71 shut-ins of real North Sea wells, each read as a free leak test, and a page to run the same test on your own daily readings.">
+<meta name="author" content="Barata Amrin">
+<meta name="theme-color" content="#0d3b56">
+<link rel="canonical" href="https://which-well-first.vercel.app/pressure.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pressure: is it heat or a leak?">
+<meta property="og:description" content="71 shut-ins of real North Sea wells, each read as a free leak test, and a page to run the same test on your own daily readings.">
+<meta property="og:url" content="https://which-well-first.vercel.app/pressure.html">
+<meta property="og:image" content="https://which-well-first.vercel.app/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="wrap bar">
+  <a class="name" href="./">Which well first?</a>
+  <nav aria-label="Pages"><ul><li><a href="limits.html">Limits</a></li><li><a href="pressure.html" aria-current=page>Pressure</a></li><li><a href="cases.html">Cases</a></li><li><a href="database.html">Database</a></li><li><a href="proof.html">Proof</a></li><li><a href="first-90-days.html">First 90 days</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="page wrap">
+  <h1>Is it heat or a leak?</h1>
+  <p class="lead">Every shut-in is a test that nobody had to order. Here are all 71, and a place to run your own.</p>
+</div>
+<section><div class="wrap stack"><h2>Pick a shut-in</h2><p>Choose a dot at the bottom. The curves show the days around it.</p><div id="shutins" class="gap-top"></div></div></section>
+<section class="band"><div class="wrap stack"><h2>Eight years in one line</h2><p class="lead">The whole record of a gap, with its shut-ins marked. Well F-14 shows why a zero needs a second look.</p><div id="history" class="gap-top stack"></div></div></section>
+<section id="try" class="after-band"><div class="wrap stack"><h2>Run it on your own wells</h2><p class="lead">The file stays on your computer. The page reads it in the browser and sends nothing.</p><div id="own" class="gap-top"></div></div></section>
+<section class="band"><div class="wrap">
+  <h2>How it decides</h2>
+  <div class="two gap-top">
+    <div class="stack">
+      <h3>The rule in five lines</h3>
+      <ol class="plan">
+        <li><span>Before</span><p>The normal pressure is the median of the producing days in the ten days before the shut-in.</p></li>
+        <li><span>Fit for use</span><p>At least 50 psi in the gap, and the well cools by 15 °C or more.</p></li>
+        <li><span>Heat</span><p>The gap loses half of its pressure or more, and stays down.</p></li>
+        <li><span>Test it</span><p>The gap loses less than a quarter, or the pressure climbs back while the well is cold.</p></li>
+        <li><span>Topped up</span><p>Most of a rise comes in one day. That is people adding pressure, so it does not count against the well.</p></li>
+      </ol>
+    </div>
+    <div class="stack">
+      <h3>Graded where the answer is known</h3>
+      <p>Real wells do not come with an answer sheet, so the same rule was run on nine simulated fields that do. Its thresholds come from engineering judgement and were not fitted to these fields.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Nine simulated fields</th><th class="right">Gaps</th><th class="right">Right</th></tr></thead>
+        <tbody>
+          <tr><td>Leaking, sent for a test</td><td class="right">142</td><td class="right">138 (97%)</td></tr>
+          <tr><td>Healthy, left alone</td><td class="right">290</td><td class="right">288 (99%)</td></tr>
+        </tbody>
+      </table></div>
+      <h3 style="margin-top:36px">What it cannot do</h3>
+      <p>It works on daily averages, so a leak that builds up over months needs a longer look. It says nothing about a gap below 50 psi. It picks the gaps worth a bleed-down test and does not replace that test.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap two">
+    <div>
+      <p><b>Barata Amrin</b>, statistician at Statistics Indonesia. <a href="https://www.linkedin.com/in/barata-a-81b051b6/">LinkedIn</a>, <a href="https://github.com/barata90/which-well-first">code on GitHub</a>.</p>
+      <p class="soft">Built with Claude as pair programmer. The rules, the checks and the limits of each result are written down on the <a href="proof.html">proof page</a>.</p>
+    </div>
+    <div class="soft">
+      <p>Records: BSEE (United States), Equinor and the former Volve licence partners (Norway), Alberta Energy Regulator (Canada), read on 24 December 2026. This is not an official version of any register and none of these organisations endorses it. Company names are left out on purpose.</p>
+      <p>A portfolio project. Rules follow public guidance in simplified form; an engineer approves the limits of a real well.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/js/pages/pressure.js"></script>
+</body>
+</html>

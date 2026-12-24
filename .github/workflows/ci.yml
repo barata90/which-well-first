@@ -1,0 +1,71 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests scripts
+      - name: Tests, including one for every finding on the site
+        run: pytest
+
+  site:
+    name: Site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: The browser code gives the same answers as Python and SQL
+        run: node --test "tests/js/*.test.mjs"
+      - run: pip install -e ".[site]"
+      - name: The committed pages are what the build makes
+        run: |
+          python scripts/build_site.py
+          python scripts/make_docs.py
+          git diff --exit-code --stat
+      - name: Use every page in Chrome the way a visitor would
+        run: python scripts/check_site.py
+
+  simulated-field:
+    name: Simulated field and notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: python -m wims all
+      - run: python scripts/build_notebooks.py
+      - uses: actions/upload-artifact@v6
+        with:
+          name: simulated-field
+          path: |
+            reports/
+            docs/dashboard/index.html
+            notebooks/*.ipynb

@@ -1,0 +1,46 @@
+<!-- title: Limits: how much can each gap hold? -->
+<!-- description: Look up the allowed pressure of {{limits.annuli_with_limit|int}} casing gaps in real offshore wells, or work out the limits of your own pipe. -->
+<div class="page wrap">
+  <h1>How much can each gap hold?</h1>
+  <p class="lead">Look up one of {{limits.wells_with_gap|int}} real offshore wells, or type in your own pipe. Each limit comes with its reason.</p>
+</div>
+<section><div class="wrap stack"><h2>Look up a real well</h2><div id="explorer" class="gap-top"></div></div></section>
+<section id="calculator" class="band"><div class="wrap stack"><h2>Try your own pipe</h2><p class="lead">Size, weight and steel are enough. Write the steel any way you like.</p><div id="own" class="gap-top"></div></div></section>
+<section class="after-band"><div class="wrap">
+  <h2>Where the numbers come from</h2>
+  <div class="two gap-top">
+    <div class="stack">
+      <h3>The rule</h3>
+      <p>The limit of a gap is the lowest of three numbers:</p>
+      <ol class="plan">
+        <li><span>50%</span><p>of the pressure at which the pipe around the gap bursts</p></li>
+        <li><span>80%</span><p>of the pressure at which the next pipe out bursts</p></li>
+        <li><span>75%</span><p>of the pressure at which the pipe inside the gap is crushed</p></li>
+      </ol>
+      <p>For the last pipe of the well, 30% takes the place of the 50%. US regulators published this rule for offshore wells in <a href="https://www.bsee.gov/sites/bsee.gov/files/notices-to-lessees-ntl/notices-to-lessees/09-g01.pdf">notice NTL 2009-G01</a>, taken from API RP 90.</p>
+      <h3 style="margin-top:36px">The strength of a pipe</h3>
+      <p>Burst and collapse follow from size, weight and steel with the API 5C3 formulas. Twenty-six common pipes were checked against published tables and agree within 10 psi.</p>
+    </div>
+    <div>
+      <details open><summary>What is left out, and why</summary><div>
+        <p>The gap between the tubing and the innermost casing (gap A). The tubing is not in this file, so its limit cannot be given.</p>
+        <p>Wear, corrosion and temperature. A limit from records is a starting point. The engineer lowers it when a survey says so.</p>
+        <p>Deep-water wells. Their wellheads sit on the seabed, so the outer gaps cannot be read from a platform. They are loaded, not rated.</p>
+      </div></details>
+      <details><summary>Choices on the safe side</summary><div>
+        <p>If a string has several sections, the weakest one counts.</p>
+        <p>High-collapse steels get the plain API collapse rating, which is lower than the maker’s own number.</p>
+        <p>If the steel cannot be read, no limit is given. {{x.wells_incomplete|int}} wells are on the call list for that reason or a similar one.</p>
+      </div></details>
+      <details><summary>Files to take away</summary><div>
+        <p><a href="files/annulus-limits.csv" download>All {{limits.annuli|int}} gaps with their limits</a> (CSV)</p>
+        <p><a href="files/call-list-missing-pipe-data.csv" download>The call list: which pipe misses which item</a> (CSV)</p>
+      </div></details>
+    </div>
+  </div>
+</div></section>
+<script type="module">
+import { mountCalculator, mountExplorer } from './assets/js/limits-page.js';
+mountCalculator(document.getElementById('own'));
+mountExplorer(document.getElementById('explorer'));
+</script>

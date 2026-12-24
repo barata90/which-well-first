@@ -1,0 +1,104 @@
+well_ref,area,string_no,od_in,problem
+6080540016,AC 13,1,20.0,weight does not fit the size
+4270540149,BA A52,4,2.875,steel grade not readable
+1772840059,CA 30,4,1.0,weight does not fit the size
+1772840870,CA 31,2,10.0,steel grade not readable
+1770320046,EC 14,4,2.875,steel grade not readable
+1770340112,EC 23,1,16.0,steel grade missing
+1770340112,EC 23,2,13.375,steel grade missing
+1770340112,EC 23,3,5.625,steel grade not readable
+1770440971,EC 240,4,2.875,steel grade not readable
+1770440310,EC 323,1,16.0,steel grade not readable
+1770340972,EC 71,4,5.5,steel grade not readable
+1770941240,EI 135,1,20.0,steel grade not readable
+1771041365,EI 295,3,6.75,steel grade not readable
+1771041368,EI 295,3,6.75,steel grade not readable
+1771041369,EI 295,3,6.75,steel grade not readable
+1771041372,EI 295,3,6.75,steel grade not readable
+1771041376,EI 295,3,6.75,steel grade not readable
+1771041486,EI 339,1,22.0,weight does not fit the size
+1771041488,EI 339,1,22.0,weight does not fit the size
+1771041492,EI 339,1,22.0,weight does not fit the size
+1771041484,EI 352,1,16.0,steel grade not readable
+1770941389,EI 44,2,13.375,steel grade not readable
+6081040101,EW 994,1,20.0,steel grade not readable
+4270640376,GA 297,4,7.625,weight does not fit the size
+6081140188,GC 6,1,16.0,steel grade not readable
+1771840087,GI 116,2,16.0,steel grade not readable
+1771740397,GI 78,2,10.75,weight missing
+4271040153,HI 129,3,3.5,steel grade not readable
+4270840526,HI 138,3,11.75,steel grade not readable
+4270840603,HI 163,4,3.5,steel grade not readable
+4270840454,HI 195,3,7.625,steel grade not readable
+4271040151,HI 85,2,7.625,steel grade not readable
+4271040151,HI 85,3,3.5,steel grade not readable
+4271140851,HI A283,1,16.0,steel grade missing
+4271140804,HI A308,2,16.0,weight does not fit the size
+4270941049,HI A416,1,16.0,steel grade not readable
+4270941100,HI A517,1,20.0,weight does not fit the size
+4270941022,HI A519,1,20.0,steel grade not readable
+4270941146,HI A553,4,2.875,steel grade not readable
+4270840589,HI A6,3,2.875,steel grade not readable
+4270840476,HI A7,3,9.625,steel grade not readable
+4270840476,HI A7,4,7.625,steel grade not readable
+4270340189,MI 622,4,5.5,steel grade not readable
+4270340546,MI 685,4,2.375,steel grade not readable
+1772540786,MP 116,3,7.625,steel grade not readable
+1772440796,MP 279,2,13.375,steel grade not readable
+1772440815,MP 280,1,18.625,steel grade not readable
+1772440898,MP 287,4,2.875,steel grade not readable
+1772440905,MP 287,1,16.0,weight does not fit the size
+1772540762,MP 44,1,20.0,weight missing
+4271240056,MU A111,2,16.0,steel grade not readable
+1771340209,PL 23,3,9.625,steel grade not readable
+1771340210,PL 23,1,13.375,steel grade not readable
+1770840911,SM 142,4,2.375,steel grade not readable
+1770740840,SM 16,1,20.0,steel grade not readable
+1770840924,SM 192,1,18.625,steel grade not readable
+1770740841,SM 27,1,20.0,steel grade not readable
+1770740849,SM 41,5,2.875,steel grade not readable
+1771141302,SS 105,5,3.5,steel grade not readable
+1771141407,SS 119,4,2.875,steel grade not readable
+1771141512,SS 120,3,3.5,steel grade not readable
+1771141417,SS 135,4,2.375,steel grade not readable
+1771140768,SS 178,1,16.0,weight does not fit the size
+1771140606,SS 182,4,2.875,steel grade not readable
+1771141280,SS 224,6,3.5,weight does not fit the size
+1771140732,SS 233,3,7.625,steel grade not readable
+1771140356,SS 32,3,7.0,steel grade not readable
+1771240559,SS 359,6,3.5,steel grade not readable
+1771240592,SS 359,1,13.375,steel grade not readable
+1771141435,SS 72,3,7.0,steel grade not readable
+1771141319,SS 76,3,7.625,steel grade not readable
+1771540963,ST 125,1,20.0,steel grade not readable
+1771540858,ST 148,2,13.375,steel grade not readable
+1771541104,ST 156,1,20.0,steel grade not readable
+1771541104,ST 156,2,13.375,steel grade not readable
+1771541147,ST 166,4,3.5,steel grade not readable
+1771541068,ST 176,3,9.625,steel grade not readable
+1771540907,ST 190,2,10.75,steel grade not readable
+1771541026,ST 203,3,9.625,steel grade not readable
+1771541026,ST 203,4,7.0,steel grade not readable
+1771640313,ST 239,4,2.875,steel grade not readable
+1771540334,ST 26,1,18.0,weight missing
+1771640183,ST 295,1,18.625,steel grade not readable
+1771541126,ST 37,1,20.0,weight missing
+1771540592,ST 51,1,20.0,weight does not fit the size
+1771541035,ST 55,1,20.0,weight does not fit the size
+6081640440,VK 432,3,7.0,steel grade not readable
+1770541192,VR 172,3,7.625,steel grade not readable
+1770500087,VR 67,1,16.0,steel grade not readable
+1770500103,VR 67,1,16.0,steel grade not readable
+1770540188,VR 67,1,16.0,steel grade missing
+1770541171,VR 92,2,10.75,steel grade not readable
+1770041082,WC 170,5,2.875,steel grade missing
+1770041200,WC 170,4,7.625,steel grade not readable
+1770020065,WC 181,5,2.875,steel grade not readable
+1770140317,WC 297,4,2.875,steel grade not readable
+1770140343,WC 352,3,3.5,steel grade not readable
+1770041118,WC 41,3,7.625,steel grade not readable
+1770041176,WC 44,5,3.5,steel grade not readable
+1770241174,WC 575,2,13.375,steel grade not readable
+1770241177,WC 598,2,13.375,steel grade not readable
+1770241177,WC 598,3,9.625,steel grade not readable
+1770241186,WC 598,1,20.0,steel grade not readable

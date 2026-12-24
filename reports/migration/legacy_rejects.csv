@@ -1,0 +1,39 @@
+row_no,Well,Annulus,Date,Pressure (psi),reject_reason
+209,chl-011 ,Annulus A,24/07/2024,gauge broken,non-numeric pressure
+794,CHL-011,B,10-Jul-2024,gauge broken,non-numeric pressure
+808,CHL-048,A,19-Dec-2024,gauge broken,non-numeric pressure
+846,chl-019 ,A-Ann,29-Apr-2024,,non-numeric pressure
+1095,CHL 50,A,04-Jun-2024,,non-numeric pressure
+1172,CHL-027,A,2024-08-28,gauge broken,non-numeric pressure
+1277,chl-020 ,B,2024-12-26,,non-numeric pressure
+1346,chl-026 ,B-Ann,2024-09-04,,non-numeric pressure
+1590,CHL-009,B,2024-11-14,,non-numeric pressure
+1763,CHL-015,Annulus B,25/03/2024,,non-numeric pressure
+1781,CHL-039,B,2024-12-23,,non-numeric pressure
+2241,CHL-047,b,2024-11-27,,non-numeric pressure
+2257,chl-007 ,Annulus B,04/09/2024,gauge broken,non-numeric pressure
+2294,CHL-53,Annulus B,2024-03-11,,non-numeric pressure
+2508,CHL-043,b,2024-05-15,gauge broken,non-numeric pressure
+2999,chl-019 ,B-Ann,2024-08-12,,non-numeric pressure
+3380,CHL-034,a,2024-05-07,gauge broken,non-numeric pressure
+3547,CHL-045,A-Ann,2024-06-19,gauge broken,non-numeric pressure
+3737,CHL-056,B,28/10/2024,gauge broken,non-numeric pressure
+3764,CHL-002,B,16-Oct-2024,,non-numeric pressure
+3786,chl-053 ,B,08/04/2024,gauge broken,non-numeric pressure
+3878,CHL-055,B,19/09/2024,,non-numeric pressure
+3881,CHL-12,A-Ann,09/05/2024,gauge broken,non-numeric pressure
+3954,CHL 13,B,2024-10-24,,non-numeric pressure
+4242,CHL-015,A,09-Dec-2024,,non-numeric pressure
+4542,chl-025 ,A,18/11/2024,,non-numeric pressure
+4589,CHL-001,B-Ann,06-Nov-2024,,non-numeric pressure
+4622,CHL-03,A-Ann,16/01/2024,,non-numeric pressure
+4729,CHL-26,A,2024-05-08,gauge broken,non-numeric pressure
+4964,CHL-11,A,2024-03-06,,non-numeric pressure
+5126,chl-016 ,A,2024-03-26,,non-numeric pressure
+5409,chl-053 ,A-Ann,2024-08-12,,non-numeric pressure
+5496,CHL-030,B-Ann,03/04/2024,,non-numeric pressure
+5511,CHL-050,A,21/05/2024,gauge broken,non-numeric pressure
+5528,CHL-59,A-Ann,2024-04-03,,non-numeric pressure
+5706,CHL-053,b,2024-02-12,gauge broken,non-numeric pressure
+5755,CHL-054,A,2024-09-24,,non-numeric pressure
+5833,CHL-41,A,14/03/2024,,non-numeric pressure

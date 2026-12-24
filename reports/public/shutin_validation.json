@@ -1,0 +1,95 @@
+{
+ "fields": [
+  {
+   "seed": 42,
+   "tests": 85,
+   "annuli": 51,
+   "leaking": 11,
+   "leaking_flagged": 11,
+   "healthy": 40,
+   "healthy_cleared": 40
+  },
+  {
+   "seed": 1,
+   "tests": 83,
+   "annuli": 51,
+   "leaking": 15,
+   "leaking_flagged": 15,
+   "healthy": 36,
+   "healthy_cleared": 35
+  },
+  {
+   "seed": 2,
+   "tests": 92,
+   "annuli": 50,
+   "leaking": 25,
+   "leaking_flagged": 24,
+   "healthy": 25,
+   "healthy_cleared": 24
+  },
+  {
+   "seed": 3,
+   "tests": 70,
+   "annuli": 44,
+   "leaking": 10,
+   "leaking_flagged": 10,
+   "healthy": 34,
+   "healthy_cleared": 34
+  },
+  {
+   "seed": 4,
+   "tests": 91,
+   "annuli": 45,
+   "leaking": 18,
+   "leaking_flagged": 17,
+   "healthy": 27,
+   "healthy_cleared": 27
+  },
+  {
+   "seed": 5,
+   "tests": 89,
+   "annuli": 49,
+   "leaking": 16,
+   "leaking_flagged": 16,
+   "healthy": 33,
+   "healthy_cleared": 33
+  },
+  {
+   "seed": 6,
+   "tests": 86,
+   "annuli": 45,
+   "leaking": 14,
+   "leaking_flagged": 14,
+   "healthy": 31,
+   "healthy_cleared": 31
+  },
+  {
+   "seed": 7,
+   "tests": 85,
+   "annuli": 50,
+   "leaking": 17,
+   "leaking_flagged": 16,
+   "healthy": 33,
+   "healthy_cleared": 33
+  },
+  {
+   "seed": 8,
+   "tests": 84,
+   "annuli": 47,
+   "leaking": 16,
+   "leaking_flagged": 15,
+   "healthy": 31,
+   "healthy_cleared": 31
+  }
+ ],
+ "total": {
+  "tests": 765,
+  "annuli": 432,
+  "leaking": 142,
+  "leaking_flagged": 138,
+  "healthy": 290,
+  "healthy_cleared": 288
+ },
+ "leaks_found": 0.971830985915493,
+ "healthy_cleared": 0.993103448275862
+}

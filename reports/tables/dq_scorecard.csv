@@ -1,0 +1,18 @@
+rule_id,short_name,dimension,table_name,description,severity,excluded_from_analytics,data_owner,records_checked,records_failed,pass_rate_pct
+DQ01,Missing pressure value,COMPLETENESS,annulus_pressure_reading,Pressure value missing (NULL),LOW,True,Production engineering (SCADA),226048,857,99.621
+DQ02,Negative pressure,VALIDITY,annulus_pressure_reading,Negative gauge pressure,MEDIUM,True,Production engineering (SCADA),225191,107,99.952
+DQ03,Spike / above burst rating,VALIDITY,annulus_pressure_reading,Isolated spike (>4x both neighbours) or value above the outer-string burst rating,HIGH,True,Production engineering (SCADA),225084,43,99.981
+DQ04,kPa entered as psi,VALIDITY,annulus_pressure_reading,"Manual entry 4.5-12x one neighbour and >3x the other, not confirmed by a same-day bleed: kPa typed as psi",HIGH,True,Field operations (manual readings),11653,22,99.811
+DQ05,Duplicate reading,UNIQUENESS,annulus_pressure_reading,More than one reading for the same annulus and date (extra rows flagged),MEDIUM,True,Field operations (manual readings),226048,115,99.949
+DQ06,Reading in the future,VALIDITY,annulus_pressure_reading,Reading dated after the reporting date,MEDIUM,True,Field operations (manual readings),226048,3,99.999
+DQ07,Stuck transmitter,VALIDITY,annulus_pressure_reading,Stuck transmitter: same non-zero SCADA value for 14 or more consecutive readings,HIGH,True,Instrumentation,213538,104,99.951
+DQ08,Reading overdue (timeliness),TIMELINESS,annulus,"No valid reading within the expected frequency (SCADA 7 days, manual 21 days)",HIGH,False,Production engineering (SCADA),420,9,97.857
+DQ09,Unlogged bleed,CONSISTENCY,annulus_pressure_reading,"Pressure drop >35% and >150 psi not explained by a logged bleed, cooling or a tubing-pressure drop",MEDIUM,False,Field operations (bleed log),225084,12,99.995
+DQ10,PASS above acceptance,CONSISTENCY,integrity_test,Result PASS but leak rate above the acceptance criterion,HIGH,False,Well integrity engineering,3985,4,99.9
+DQ11,Test outside element life,CONSISTENCY,integrity_test,Test dated outside the life of the element (wrong element?),HIGH,True,Well integrity engineering,3985,3,99.925
+DQ12,Test in the future,VALIDITY,integrity_test,Test dated after the reporting date,MEDIUM,True,Well integrity engineering,3985,3,99.925
+DQ13,Closed without work order,CONSISTENCY,anomaly,MEDIUM/HIGH anomaly closed without a completed work order,HIGH,False,Well integrity engineering,127,3,97.638
+DQ14,WO completed before raised,CONSISTENCY,work_order,Work order completed before it was raised,MEDIUM,False,Maintenance planning (CMMS),124,0,100.0
+DQ15,MAWOP missing,COMPLETENESS,annulus,Annulus without a calculated MAWOP,HIGH,False,Well integrity engineering,420,0,100.0
+DQ16,Two elements in one slot,INTEGRITY,barrier_element,More than one element in service in the same slot,HIGH,False,Well integrity engineering,1019,0,100.0
+DQ17,Gap in daily conditions,COMPLETENESS,well_daily_condition,Missing day in the daily well-condition series,LOW,False,Production engineering (SCADA),116960,0,100.0

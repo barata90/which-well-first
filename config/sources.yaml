@@ -1,0 +1,29 @@
+# Public files behind the real-data part. `python -m wims real --refresh` downloads them again.
+bsee_casing:
+  title: eWell Well Activity Reports, tubular summaries
+  publisher: Bureau of Safety and Environmental Enforcement (BSEE), United States
+  page: https://www.data.bsee.gov/Well/eWellWAR/Default.aspx
+  url: https://www.data.bsee.gov/Well/Files/eWellWARRawData.zip
+  file: eWellWARRawData.zip
+  terms: US government public data. Contact names and phone numbers in the file are never read.
+volve_daily:
+  title: Volve field, daily production data
+  publisher: Equinor and the former Volve licence partners
+  page: https://www.equinor.com/energy/volve-data-sharing
+  url: https://github.com/h2hamadeh/production-forecast/raw/main/data/volve_production_data.xlsx
+  file: volve_production_data.xlsx
+  terms: Equinor Open Data Licence. Study and research use, name the owners, no resale. Read from a public copy on GitHub.
+aer_vent:
+  title: Vent Flow and Gas Migration Report
+  publisher: Alberta Energy Regulator (AER), Canada
+  page: https://www.aer.ca/data-and-performance-reports/activity-and-data/lists-and-activities/general-well-data
+  url: https://www2.aer.ca/t/Production/views/COM-VentFlowGasMigrationReport/VentFlowGasMigrationReport.csv
+  file: VentFlowGasMigrationReport.csv
+  terms: AER copyright. Non-commercial reproduction with the AER named as source. Not an official version and not endorsed by the AER.
+aer_casing:
+  title: Well Casing Failures Report
+  publisher: Alberta Energy Regulator (AER), Canada
+  page: https://www.aer.ca/data-and-performance-reports/activity-and-data/lists-and-activities/general-well-data
+  url: https://www2.aer.ca/t/Production/views/COM-WellCasingFailureReport/WellCasingFailureReport.csv
+  file: WellCasingFailureReport.csv
+  terms: AER copyright. Non-commercial reproduction with the AER named as source. Not an official version and not endorsed by the AER.

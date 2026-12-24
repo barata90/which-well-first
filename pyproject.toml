@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "which-well-first"
+version = "2.0.0"
+description = "Which well needs the crew first, and why: well integrity on public records of real wells"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Barata Amrin" }]
+keywords = ["well integrity", "WIMS", "sustained casing pressure", "MAWOP", "SQL Server", "MS Access", "data quality"]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.2",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "lifelines>=0.27",
+    "pyyaml>=6.0",
+    "openpyxl>=3.1",        # the North Sea file is an Excel workbook
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter", "nbclient>=0.8", "nbformat>=5.9", "ipykernel"]
+sqlserver = ["pymssql>=2.2"]
+site = ["playwright>=1.45"]
+dev = ["pytest>=7.4", "ruff>=0.4", "nbclient>=0.8", "nbformat>=5.9", "ipykernel", "tabulate"]
+
+[project.urls]
+Site = "https://which-well-first.vercel.app"
+Code = "https://github.com/barata90/which-well-first"
+
+[project.scripts]
+wims = "wims.pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/wims/dashboard.py" = ["E501"]                 # HTML / CSS / JS page template
+"scripts/build_notebooks.py" = ["E501"]            # notebook cell sources
+"scripts/render_simulated_field.py" = ["E501"]     # markdown template (table rows)
+"scripts/build_site.py" = ["E501"]                 # HTML table rows
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:The 'generic' unit for NumPy timedelta"]     # raised inside pandas 2.3 with numpy 2.5

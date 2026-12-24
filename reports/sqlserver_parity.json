@@ -1,0 +1,54 @@
+{
+  "mawop_annuli": 420,
+  "mawop_mismatch": 0,
+  "status_rows_compared": 3840,
+  "status_mismatch": 0,
+  "dq_counts": {
+    "DQ01": {
+      "python_sqlite": 857,
+      "tsql": 857
+    },
+    "DQ02": {
+      "python_sqlite": 107,
+      "tsql": 107
+    },
+    "DQ05": {
+      "python_sqlite": 115,
+      "tsql": 115
+    },
+    "DQ06": {
+      "python_sqlite": 3,
+      "tsql": 3
+    },
+    "DQ07": {
+      "python_sqlite": 104,
+      "tsql": 104
+    }
+  },
+  "dq_mismatch": 0,
+  "audit_trigger_rows": 1,
+  "fk_enforced": true,
+  "server_version": "Microsoft SQL Server 2022 (RTM-CU28-GDR) (KB5133578) - 16.0.4335.5 (X64) ",
+  "checked_at": "2026-12-18 20:02 UTC",
+  "rows_loaded": {
+    "ref.field": 3,
+    "ref.facility": 9,
+    "ref.element_type": 5,
+    "ref.test_requirement": 10,
+    "wims.well": 160,
+    "wims.casing_string": 800,
+    "wims.annulus": 420,
+    "wims.barrier_element": 1127,
+    "audit.data_load_batch": 5,
+    "wims.well_daily_condition": 116960,
+    "wims.annulus_pressure_reading": 226048,
+    "wims.annulus_bleed_event": 157,
+    "wims.integrity_test": 3985,
+    "wims.anomaly": 212,
+    "wims.work_order": 153,
+    "audit.dq_rule": 17,
+    "audit.dq_exception": 1285
+  },
+  "seconds": 65.5,
+  "all_checks_passed": true
+}

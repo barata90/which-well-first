@@ -1,0 +1,110 @@
+# Questions asked of every load, as SQL. Each finding lands in dq_finding with the line of the source file.
+# One more (P11, a gauge that reads zero for a month) needs runs of days and lives in src/wims/real/build.py.
+# {bulk_closings}: this many cases closed on one day in one register is a system load, not a day's work.
+bulk_closings: 100
+questions:
+  P01:
+    question: Is the size, weight or steel of the pipe missing?
+    treatment: No rating is guessed. The well goes on the call list.
+    owner: Well engineering
+    sql: |
+      SELECT s.well_id, s.source_id, s.source_row,
+             'size ' || s.od_in || ', weight ' || s.weight_ppf || ', steel ''' || s.steel_text || ''''
+      FROM casing_section s
+      JOIN steel_alias a ON a.steel_text = s.steel_text
+      WHERE s.od_in = 0 OR s.weight_ppf = 0 OR a.decided_by = 'missing'
+  P02:
+    question: Is there text that cannot be read as a steel?
+    treatment: Left without a rating until a person has looked at it.
+    owner: Well engineering
+    sql: |
+      SELECT s.well_id, s.source_id, s.source_row, 'steel ''' || s.steel_text || ''''
+      FROM casing_section s
+      JOIN steel_alias a ON a.steel_text = s.steel_text
+      WHERE a.steel_code IS NULL AND a.decided_by <> 'missing'
+  P03:
+    question: Was the case closed before it was found or reported?
+    treatment: Kept, but left out of every time-to-close figure.
+    owner: Register owner
+    sql: |
+      SELECT well_id, source_id, source_row,
+             'closed ' || closed_on || ', ' || CASE WHEN detected_on IS NULL THEN 'reported ' ELSE 'found ' END
+             || COALESCE(detected_on, reported_on)
+      FROM integrity_case
+      WHERE closed_on < COALESCE(detected_on, reported_on)
+  P04:
+    question: Were a hundred or more cases closed on the same day?
+    treatment: Read as a system load. Left out of every time-to-close figure.
+    owner: System administrator
+    sql: |
+      SELECT c.well_id, c.source_id, c.source_row, 'one of ' || b.n || ' closed on ' || c.closed_on
+      FROM integrity_case c
+      JOIN (SELECT source_id, closed_on, COUNT(*) AS n
+            FROM integrity_case
+            WHERE closed_on IS NOT NULL
+            GROUP BY source_id, closed_on
+            HAVING COUNT(*) >= {bulk_closings}) b ON b.source_id = c.source_id AND b.closed_on = c.closed_on
+  P05:
+    question: Does the register itself call the record a typing error?
+    treatment: Left out of every figure.
+    owner: Register owner
+    sql: |
+      SELECT well_id, source_id, source_row, case_type
+      FROM integrity_case
+      WHERE resolution_code = 'ENTRY ERROR'
+  P06:
+    question: Is there a code of an older system that nobody translated?
+    treatment: Kept and counted as 'not converted'.
+    owner: System administrator
+    sql: |
+      SELECT well_id, source_id, source_row,
+             CASE WHEN resolution_code = 'NOT CONVERTED' THEN 'resolution ' ELSE '' END
+             || CASE WHEN fluid = 'NOT CONVERTED' THEN 'fluid ' ELSE '' END
+             || CASE WHEN failure_type = 'NOT CONVERTED' THEN 'failure type ' ELSE '' END
+             || CASE WHEN connection = 'Not Converted' THEN 'connection' ELSE '' END
+      FROM integrity_case
+      WHERE resolution_code = 'NOT CONVERTED' OR fluid = 'NOT CONVERTED'
+         OR failure_type = 'NOT CONVERTED' OR connection = 'Not Converted'
+  P07:
+    question: Is a serious case still open on a well marked abandoned?
+    treatment: Stays on the list. One call settles whether the fix was never typed in.
+    owner: Field operations
+    sql: |
+      SELECT c.well_id, c.source_id, c.source_row, 'reported ' || c.reported_on
+      FROM integrity_case c
+      JOIN well w ON w.well_id = c.well_id
+      WHERE c.resolution_code = 'NONE' AND c.severity = 'SERIOUS' AND w.status = 'Abandoned'
+  P08:
+    question: Is there an open serious case without a pressure or a flow?
+    treatment: Ranked on age, fluid and history only. The first job is a measurement.
+    owner: Field operations
+    sql: |
+      SELECT well_id, source_id, source_row, 'reported ' || reported_on
+      FROM integrity_case
+      WHERE resolution_code = 'NONE' AND severity = 'SERIOUS'
+        AND COALESCE(shut_in_kpa, 0) = 0 AND COALESCE(flow_m3d, 0) = 0
+  P09:
+    question: Is a closed case missing its closing date?
+    treatment: Kept, but left out of every time-to-close figure.
+    owner: Register owner
+    sql: |
+      SELECT well_id, source_id, source_row, 'resolution ' || resolution_code
+      FROM integrity_case
+      WHERE resolution_code NOT IN ('NONE', 'ENTRY ERROR') AND closed_on IS NULL
+  P10:
+    question: Was the failure found before the well was drilled?
+    treatment: Kept, but not used for age at failure.
+    owner: Register owner
+    sql: |
+      SELECT c.well_id, c.source_id, c.source_row, 'found ' || c.detected_on || ', drilled ' || w.drilled_on
+      FROM integrity_case c
+      JOIN well w ON w.well_id = c.well_id
+      WHERE c.detected_on < w.drilled_on
+  P12:
+    question: Was the case reported and closed on the same day?
+    treatment: Kept. Common before 2003 and rare since, so time to close starts with the cases reported in 2003.
+    owner: Register owner
+    sql: |
+      SELECT well_id, source_id, source_row, 'reported and closed ' || closed_on
+      FROM integrity_case
+      WHERE detected_on IS NULL AND closed_on = reported_on AND resolution_code <> 'ENTRY ERROR'

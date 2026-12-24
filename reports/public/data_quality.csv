@@ -1,0 +1,13 @@
+rule_id,question,treatment,owner,found
+P01,"Is the size, weight or steel of the pipe missing?",No rating is guessed. The well goes on the call list.,Well engineering,3182
+P02,Is there text that cannot be read as a steel?,Left without a rating until a person has looked at it.,Well engineering,292
+P03,Was the case closed before it was found or reported?,"Kept, but left out of every time-to-close figure.",Register owner,4868
+P04,Were a hundred or more cases closed on the same day?,Read as a system load. Left out of every time-to-close figure.,System administrator,1951
+P05,Does the register itself call the record a typing error?,Left out of every figure.,Register owner,1655
+P06,Is there a code of an older system that nobody translated?,Kept and counted as 'not converted'.,System administrator,1379
+P07,Is a serious case still open on a well marked abandoned?,Stays on the list. One call settles whether the fix was never typed in.,Field operations,182
+P08,Is there an open serious case without a pressure or a flow?,"Ranked on age, fluid and history only. The first job is a measurement.",Field operations,200
+P09,Is a closed case missing its closing date?,"Kept, but left out of every time-to-close figure.",Register owner,193
+P10,Was the failure found before the well was drilled?,"Kept, but not used for age at failure.",Register owner,274
+P11,Does a gauge read exactly zero for a month while the well produces?,"Read as 'no gauge', never as 'no pressure'.",Instrument team,1
+P12,Was the case reported and closed on the same day?,"Kept. Common before 2003 and rare since, so time to close starts with the cases reported in 2003.",Register owner,4861

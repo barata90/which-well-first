@@ -1,0 +1,2 @@
+# The full list with versions is in pyproject.toml. This file is for services that only read requirements.txt.
+-e .[dev]

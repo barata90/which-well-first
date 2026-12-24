@@ -1,0 +1,30 @@
+{
+ "file": "WellRecords.accdb",
+ "size_mb": 27.3,
+ "relationships": 14,
+ "rows": {
+  "report_param": 1,
+  "source_file": 4,
+  "well": 50378,
+  "steel": 49,
+  "steel_alias": 977,
+  "casing_string": 10260,
+  "annulus": 6887,
+  "daily_reading": 7873,
+  "shut_in_test": 71,
+  "resolution": 22,
+  "integrity_case": 54288,
+  "priority_rule": 13,
+  "dq_rule": 12,
+  "dq_finding": 19038
+ },
+ "limits": {
+  "compared": 6740,
+  "different": 0
+ },
+ "open_serious": {
+  "compared": 775,
+  "different": 0
+ },
+ "orphan_case_refused": true
+}

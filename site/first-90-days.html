@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First 90 days: the plan</title>
+<meta name="description" content="What a petroleum data analyst does in the first 90 days as the person to call about the well integrity management system.">
+<meta name="author" content="Barata Amrin">
+<meta name="theme-color" content="#0d3b56">
+<link rel="canonical" href="https://which-well-first.vercel.app/first-90-days.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="First 90 days: the plan">
+<meta property="og:description" content="What a petroleum data analyst does in the first 90 days as the person to call about the well integrity management system.">
+<meta property="og:url" content="https://which-well-first.vercel.app/first-90-days.html">
+<meta property="og:image" content="https://which-well-first.vercel.app/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hyperlegible.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="wrap bar">
+  <a class="name" href="./">Which well first?</a>
+  <nav aria-label="Pages"><ul><li><a href="limits.html">Limits</a></li><li><a href="pressure.html">Pressure</a></li><li><a href="cases.html">Cases</a></li><li><a href="database.html">Database</a></li><li><a href="proof.html">Proof</a></li><li><a href="first-90-days.html" aria-current=page>First 90 days</a></li></ul></nav>
+</header>
+<main id="main">
+<div class="page wrap">
+  <h1>If I started on Sunday</h1>
+  <p class="lead">The job is to be the person the team calls about the well integrity system. This is how I would earn that in 90 days, with parts that already exist on this site.</p>
+</div>
+<section><div class="wrap">
+  <ol class="plan">
+    <li><span>Week 1</span><div class="stack"><p><b>Listen, then draw one page.</b> Sit with the integrity engineers, one platform and one onshore station. Write down who types what, where it goes and who waits for it.</p><p class="soft">Ready to use: the table layout on the <a href="database.html">database page</a> as a first sketch to correct.</p></div></li>
+    <li><span>Days 8 to 30</span><div class="stack"><p><b>Give every gap a limit.</b> Load the pipe records, work out the limits and hand the engineers a list to approve. What is missing goes on a call list with a name beside it.</p><p class="soft">Ready to use: the <a href="limits.html#calculator">calculator</a>, the reader for messy steel grades and a call list in this <a href="files/call-list-missing-pipe-data.csv" download>format</a>.</p></div></li>
+    <li><span>Days 31 to 60</span><div class="stack"><p><b>Bring the old records in without losing a row.</b> Move logbooks and spreadsheets across field by field. Each load balances, each rejected row has a reason, and the field signs off its own wells.</p><p class="soft">Ready to use: the twelve <a href="proof.html#quality">questions for the data</a>, and a <a href="https://github.com/barata90/which-well-first/blob/main/docs/wims_focal_point_playbook.md">test script</a> for the vendor’s system with expected results.</p></div></li>
+    <li><span>Days 61 to 90</span><div class="stack"><p><b>One list every Sunday morning.</b> Which well first, why, and the first step. The nightly check for heat or leak feeds it, so crews test only the gaps that need it.</p><p class="soft">Ready to use: the <a href="cases.html">ranked list</a> with movable points and the <a href="pressure.html">shut-in check</a>.</p></div></li>
+    <li><span>After that</span><div class="stack"><p><b>Keep it alive.</b> A monthly page on overdue tests, open cases and data faults by owner. Every change to a rule gets a reason, a date and a name. New users get half an hour at the screen with their own wells.</p></div></li>
+  </ol>
+</div></section>
+<section class="band"><div class="wrap two wide-right">
+  <div class="stack"><h2>Swap my files for yours</h2><p class="lead">Nothing here depends on the public files. Each has a counterpart in an operating company.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Used here</th><th>In an operating company</th><th>Goes into</th></tr></thead>
+    <tbody>
+      <tr><td>US offshore pipe reports</td><td>Casing tallies and well files</td><td>casing_section</td></tr>
+      <tr><td>North Sea daily readings</td><td>Pressure and temperature from the historian</td><td>daily_reading</td></tr>
+      <tr><td>Alberta registers</td><td>The present integrity system, logbooks and spreadsheets</td><td>integrity_case</td></tr>
+      <tr><td>Simulated valve tests and work orders</td><td>Test sheets and the maintenance system</td><td>integrity_test, work_order</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+<section class="after-band"><div class="wrap two">
+  <div class="stack">
+    <h2>What I bring, and what I would ask</h2>
+    <p>I come from official statistics, where records from many offices have to become one number that holds up. That is the same work as this: definitions, clean records, a trail from every figure to its source, and a plain answer at the end.</p>
+    <p>I would ask the engineers what a number means in the ground. They could ask me whether the number is true.</p>
+  </div>
+  <div id="role">
+    <h3>How the role maps to this site</h3>
+    <table>
+      <tbody>
+        <tr><td>Analyse well integrity data, onshore and offshore</td><td><a href="limits.html">Limits</a>, <a href="pressure.html">Pressure</a>, <a href="cases.html">Cases</a></td></tr>
+        <tr><td>Be the end-user focal point for the integrity system</td><td>This plan, and the <a href="https://github.com/barata90/which-well-first/blob/main/docs/wims_focal_point_playbook.md">playbook</a> with test script and roles</td></tr>
+        <tr><td>Design and create relational databases</td><td><a href="database.html">Database</a>, in SQL Server and Access</td></tr>
+        <tr><td>Take part in well integrity investigations</td><td><a href="pressure.html">71 shut-ins</a>, and a <a href="https://github.com/barata90/which-well-first/blob/main/notebooks/02_well_integrity_investigation.ipynb">case file on one well</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap two">
+    <div>
+      <p><b>Barata Amrin</b>, statistician at Statistics Indonesia. <a href="https://www.linkedin.com/in/barata-a-81b051b6/">LinkedIn</a>, <a href="https://github.com/barata90/which-well-first">code on GitHub</a>.</p>
+      <p class="soft">Built with Claude as pair programmer. The rules, the checks and the limits of each result are written down on the <a href="proof.html">proof page</a>.</p>
+    </div>
+    <div class="soft">
+      <p>Records: BSEE (United States), Equinor and the former Volve licence partners (Norway), Alberta Energy Regulator (Canada), read on 24 December 2026. This is not an official version of any register and none of these organisations endorses it. Company names are left out on purpose.</p>
+      <p>A portfolio project. Rules follow public guidance in simplified form; an engineer approves the limits of a real well.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
